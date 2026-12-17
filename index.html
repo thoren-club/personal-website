@@ -3,65 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Gleb Zyablov. Designer focusing on the Crypto and AI space. Explore selected work in an interactive gallery.">
-  <title>Gleb Zyablov – Designer</title>
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zygleb.com/">
-  <meta property="og:title" content="Gleb Zyablov – Designer">
-  <meta property="og:description" content="Designer focusing on the Crypto and AI space.">
-  <meta property="og:image" content="https://zygleb.com/og-image.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Gleb Zyablov's portfolio gallery">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gleb Zyablov – Designer">
-  <meta name="twitter:description" content="Designer focusing on the Crypto and AI space.">
-  <meta name="twitter:image" content="https://zygleb.com/og-image.jpg">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Gleb Zyablov, multidisciplinary designer. Selected work for World Markets, Strata, and Sparkling.">
+  <meta property="og:title" content="Gleb Zyablov">
+  <meta property="og:description" content="Selected product and graphic design work.">
+  <meta property="og:image" content="https://zygleb.com/projects/wcm-trading.webp">
+  <title>Gleb Zyablov</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./images.js" defer></script>
-  <script src="./gallery.js" defer></script>
-  <script src="./text-reveal.js" defer></script>
+  <link rel="preload" href="./fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./showcase.css">
+  <script src="./projects.js" defer></script>
+  <script src="./showcase.js" defer></script>
 </head>
 <body>
-  <div class="portfolio-chrome">
-    <header class="portfolio-header">
-      <h1 class="brand-name"><img src="./branding/gleb-zyablov.svg" width="487" height="76" alt="Gleb Zyablov"></h1>
-      <a class="portfolio-email" href="mailto:zygleb@gmail.com">zygleb@gmail.com</a>
-    </header>
-    <footer class="portfolio-footer">
-      <p class="portfolio-description">Designer focusing on the Crypto and AI space.</p>
-      <nav class="portfolio-socials" aria-label="Social profiles">
-        <a href="https://t.me/thorenclub" target="_blank" rel="noopener noreferrer" aria-label="Telegram — thorenclub"><img src="./branding/telegram.svg" width="20" height="20" alt=""></a>
-        <a class="social-x" href="https://x.com/thorenclub" target="_blank" rel="noopener noreferrer" aria-label="X — thorenclub"><span class="social-x-art"><img src="./branding/x.svg" width="16" height="14.5006" alt=""></span></a>
-        <a href="https://www.linkedin.com/in/thorenclub/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — thorenclub"><img src="./branding/linkedin.svg" width="20" height="20" alt=""></a>
+  <main class="portfolio">
+    <aside class="profile" aria-labelledby="name">
+      <header class="profile-header">
+        <h1 id="name">Gleb Zyablov</h1>
+        <span class="availability">Available</span>
+      </header>
+      <div class="bio">
+        <p>Multidisciplinary designer specializing in UX/UI, graphic design, and branding.</p>
+        <p>Working in product design since 2021, primarily focused on DeFi, trading platforms, and data-intensive interfaces.</p>
+        <p>Covering the entire design process, from brand identity and visual direction to product interfaces, scalable design systems, and developer handoff with ready-to-use React components.</p>
+      </div>
+      <nav class="contacts" aria-label="Contact">
+        <a class="message" href="https://t.me/thorenclub" target="_blank" rel="noopener noreferrer">
+          <svg class="message-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+            <defs><clipPath id="message-icon-clip"><circle cx="10" cy="10" r="8.333"/></clipPath></defs>
+            <circle cx="10" cy="10" r="8.333" fill="currentColor"/>
+            <g clip-path="url(#message-icon-clip)">
+              <path class="message-plane" d="M13.8667 7.33333C13.7417 8.65 13.2 11.85 12.925 13.325C12.8083 13.95 12.575 14.1583 12.3583 14.1833C11.875 14.225 11.5083 13.8667 11.0417 13.5583C10.3083 13.075 9.89167 12.775 9.18333 12.3083C8.35833 11.7667 8.89167 11.4667 9.36667 10.9833C9.49167 10.8583 11.625 8.91667 11.6667 8.74167C11.6725 8.71516 11.6717 8.68764 11.6644 8.6615C11.6572 8.63536 11.6436 8.61139 11.625 8.59167C11.575 8.55 11.5083 8.56667 11.45 8.575C11.375 8.59167 10.2083 9.36667 7.93333 10.9C7.6 11.125 7.3 11.2417 7.03333 11.2333C6.73333 11.225 6.16667 11.0667 5.74167 10.925C5.21667 10.7583 4.80833 10.6667 4.84167 10.375C4.85833 10.225 5.06667 10.075 5.45833 9.91667C7.89167 8.85833 9.50833 8.15833 10.3167 7.825C12.6333 6.85833 13.1083 6.69167 13.425 6.69167C13.4917 6.69167 13.65 6.70833 13.75 6.79167C13.8333 6.85833 13.8583 6.95 13.8667 7.01667C13.8583 7.06667 13.875 7.21667 13.8667 7.33333Z"/>
+            </g>
+          </svg>
+          Message
+        </a>
+        <a class="email" href="mailto:zygleb@gmail.com">zygleb@gmail.com</a>
       </nav>
-    </footer>
-  </div>
-  <main id="gallery" aria-label="Interactive portfolio gallery" aria-describedby="instructions">
-    <div id="rings"></div>
-    <div id="field"></div>
-    <div class="vignette" aria-hidden="true"></div>
-    <p class="hint" id="hint">Drag to explore</p>
-    <p class="sr-only" id="instructions">Drag anywhere, including on an image, to explore. Click an image without dragging to approach it. Arrow keys move across the gallery. Tab selects a card, Enter approaches it, and Escape returns. The button in the top right corner switches between field and orbit views.</p>
-    <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+    </aside>
+
+    <div class="work" aria-label="Selected work">
+      <article class="project" id="wcm">
+        <header class="project-header">
+          <h2>World Markets®</h2>
+          <ul class="tags" aria-label="Disciplines"><li>Product</li><li>Web</li><li>Graphic</li></ul>
+        </header>
+        <div class="screen-gallery" data-gallery="wcm" aria-label="World Markets screens">
+          <div class="screen-stage">
+            <img draggable="false" class="screen-image" src="./projects/portfolio-wcm-trade.webp" alt="World Markets trading interface with candlestick chart, order book, and order panel" fetchpriority="high" width="1440" height="1024">
+          </div>
+        </div>
+        <div class="project-pair">
+          <div class="project-demo project-interface market-interface">
+            <section class="portfolio-ui markets-ui" data-demo aria-label="World Markets overview">
+              <div class="markets-search">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4 4"/></svg>
+                Search by ticker
+              </div>
+              <div class="markets-toolbar">
+                <div class="markets-filters">
+                  <span>Type <b>Spot, Spot</b></span>
+                  <span>Category <b>Crypto, Crypto</b></span>
+                  <span>Issuer <b>All</b></span>
+                </div>
+                <div class="markets-summary">Max 24h: <b>SOL</b> <strong>↑ 3.5%</strong><i></i>Max yield: <b>yUSD</b> <strong>9.4%</strong></div>
+              </div>
+              <ul class="markets-favorites" aria-label="Favorite markets">
+                <li><i>★</i> BTC <span class="market-price" data-ticker="btc">$77,802</span> <strong>↑ 1.8%</strong></li>
+                <li><i>★</i> ETH <span class="market-price" data-ticker="eth">$2,411</span> <strong>↑ 2.6%</strong></li>
+                <li><i>★</i> SOL <span class="market-price" data-ticker="sol">$99.52</span> <strong>↑ 3.5%</strong></li>
+                <li><i>★</i> XRP <span class="market-price" data-ticker="xrp">$1.34</span> <strong>↑ 3.1%</strong></li>
+                <li><i>★</i> BNB <span>$686.30</span> <strong>↑ 0.6%</strong></li>
+              </ul>
+              <div class="markets-list">
+                <div class="markets-caption">
+                  <h3 id="directional-heading">Directional</h3>
+                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc">₿</i><i class="market-coin coin-eth">♦</i><i class="market-coin coin-sol">≋</i><b>+43</b></span>
+                  <p>Price risk, long or short. Funding is what holding costs.</p>
+                </div>
+                <table class="markets-table directional-table" aria-labelledby="directional-heading">
+                  <colgroup><col style="width:21.5%"><col style="width:8%"><col style="width:8.7%"><col style="width:9.3%"><col style="width:13.2%"><col style="width:15%"><col style="width:12%"><col></colgroup>
+                  <thead><tr><th>Market</th><th>↕ &nbsp; Last</th><th>24h</th><th>Vol. 24h</th><th>Funding / Accrual</th><th>Lend / Borrow</th><th>Source</th><th>Issuer</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row"><i class="market-coin coin-btc">₿</i><span>BTC<small>Bitcoin</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="btc">$77,802</span></td><td><strong>↑ 1.8%</strong></td><td>$34.6B</td><td>+0.6%</td><td>0.006% / 0.018%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr><th scope="row"><i class="market-coin coin-empty">☆</i><span>ETH<small>Ethereum</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="eth">$2,411</span></td><td><strong class="market-negative">↓ 2.6%</strong></td><td>$16.8B</td><td>+1.0%</td><td>0.010% / 0.030%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-sol">≋</i><span>SOL<small>Solana</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="sol">$99.52</span></td><td><strong>↑ 3.5%</strong></td><td>$4.1B</td><td>+1.4%</td><td>0.014% / 0.042%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-xrp">♦</i><span>XRP<small>XRP</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="xrp">$1.34</span></td><td><strong>↑ 3.1%</strong></td><td>$2.9B</td><td>−0.4%</td><td>−0.004% / −0.012%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                  </tbody>
+                </table>
+                <div class="markets-caption">
+                  <h3 id="yield-heading">Dollar Yield</h3>
+                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc">₿</i><i class="market-coin coin-eth">♦</i><i class="market-coin coin-sol">≋</i><b>+43</b></span>
+                  <p>Accrues in the price of the asset — nothing is paid out to you.</p>
+                </div>
+                <table class="markets-table yield-table" aria-labelledby="yield-heading">
+                  <colgroup><col style="width:23%"><col style="width:8.4%"><col style="width:8.6%"><col style="width:14.7%"><col style="width:15.5%"><col style="width:12%"><col style="width:6.5%"><col></colgroup>
+                  <thead><tr><th>Market</th><th>Price</th><th>Yield</th><th>Paid by</th><th>Net of Borrow</th><th>Lend / Borrow</th><th>Liquidity</th><th>Issuer</th></tr></thead>
+                  <tbody><tr><th scope="row"><i class="market-coin coin-btc">₿</i><span>yUSD<small>World savings dollar — Spot, Loan</small></span></th><td>$1.0400</td><td><strong>12.40%</strong></td><td>Borrower Interest</td><td><strong>+5.60%</strong><small>$560 per $10k</small></td><td>6.10 / 8.30%</td><td>$182M</td><td>coinbase</td></tr></tbody>
+                </table>
+                <span class="markets-scroll-indicator" aria-hidden="true"></span>
+              </div>
+            </section>
+          </div>
+          <div class="project-demo position-demo" data-demo>
+            <img draggable="false" src="./projects/portfolio-wm-position.webp" alt="WETH position with illustrative yield, balance, and margin values" loading="lazy" width="393" height="446">
+            <div class="position-values" aria-hidden="true" hidden>
+              <span class="position-apy" data-value="apy"></span>
+              <span class="position-value" style="--y:106.76;--x:227;--end:328.39" data-value="balance"></span>
+              <span class="position-value" style="--y:148.23;--x:246;--end:327.39" data-value="market"></span>
+              <span class="position-value" style="--y:183.88;--x:248;--end:312.3" data-value="margin"></span>
+              <span class="position-value" style="--y:225.9;--x:64.61;--end:113" data-value="spot"></span>
+              <span class="position-value" style="--y:225.9;--x:180;--end:226" data-value="lent"></span>
+              <span class="position-value" style="--y:225.9;--x:282;--end:328.39" data-value="borrowed"></span>
+              <span class="position-value position-breakdown" style="--y:260.94;--x:245;--end:328.39" data-value="market"></span>
+              <span class="position-value position-breakdown" style="--y:281.85;--x:245;--end:328.39" data-value="risk"></span>
+              <span class="position-value position-breakdown" style="--y:302.76;--x:245;--end:328.39" data-value="haircut"></span>
+              <span class="position-value" style="--y:333.38;--x:242;--end:321.95" data-value="adjustment"></span>
+            </div>
+          </div>
+        </div>
+        <div class="artwork-strip" role="region" aria-label="World Markets campaign artwork" tabindex="0">
+          <div class="artwork-track">
+            <div class="artwork-sequence">
+              <img draggable="false" src="./projects/portfolio-wm-mega.webp" alt="World Markets and MegaETH campaign with a rabbit and a globe" loading="lazy" width="679" height="382">
+              <img draggable="false" src="./projects/wcm-hype.webp" alt="World Markets HYPE launch artwork" loading="lazy" width="1024" height="576">
+              <img draggable="false" src="./projects/wcm-rwa.webp" alt="World Markets and RWA.xyz campaign artwork" loading="lazy" width="1024" height="576">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="strata">
+        <header class="project-header">
+          <h2>Strata</h2>
+          <ul class="tags" aria-label="Disciplines"><li>Product</li><li>Web</li><li>Graphic</li></ul>
+        </header>
+        <div class="screen-gallery" data-gallery="strata" aria-label="Strata screens">
+          <div class="screen-stage">
+            <img draggable="false" class="screen-image" src="./projects/portfolio-strata-points.webp" alt="Strata points dashboard with season stats and earning activities" loading="lazy" width="1440" height="1024">
+          </div>
+        </div>
+        <div class="project-pair">
+          <div class="project-demo project-interface strata-interface">
+            <section class="portfolio-ui strata-ui" data-demo aria-label="Strata Junior USDe chart">
+              <div class="strata-assets">
+                <div class="strata-asset selected"><i aria-hidden="true">$</i><b>jrUSDe</b><span>Junior USDe</span></div>
+                <div class="strata-asset"><i aria-hidden="true">$</i><b>jrUSDe</b><span>Junior USDe</span></div>
+              </div>
+              <div class="strata-panel">
+                <div class="strata-tabs"><span>About</span><span class="selected">Charts</span><span>Reserves</span></div>
+                <div class="strata-toolbar">
+                  <div><span class="selected">Price</span><span>Market Cap</span><span>APY</span><span>Coverage</span></div>
+                  <div><span>7D</span><span>30D</span><span>1Y</span><span class="selected">All</span></div>
+                </div>
+                <p class="strata-price">$2,509.54</p>
+                <div class="strata-plot">
+                  <svg viewBox="0 0 746 230" role="img" aria-label="Price trend from April to October">
+                    <defs>
+                      <linearGradient id="strata-price-fill" x2="0" y2="1">
+                        <stop stop-color="#2366ff" stop-opacity=".18"/><stop offset="1" stop-color="#2366ff" stop-opacity=".08"/>
+                      </linearGradient>
+                      <path id="strata-interface-curve" d="M 0 79.91 C 39.11 39.95 78.22 0 117.33 0 C 156.44 0 195.56 70.58 234.67 70.58 C 273.78 70.58 312.89 45.33 352 45.33 C 391.11 45.33 430.22 73.43 469.33 89.51 C 508.44 105.6 547.56 129.74 586.67 141.82 C 625.78 153.91 664.89 157.95 704 162"/>
+                    </defs>
+                    <path class="strata-gridlines" d="M40 11H746 M40 60.5H746 M40 110H746 M40 159.5H746 M40 209H746"/>
+                    <g class="strata-axis">
+                      <text x="0" y="14">$3.00B</text><text x="0" y="63.5">$2.50B</text><text x="0" y="113">$2.00B</text><text x="0" y="162.5">$1.50B</text><text x="0" y="212">$1.00B</text>
+                      <g text-anchor="middle"><text x="90" y="228">APR</text><text x="191" y="228">MAY</text><text x="292" y="228">JUN</text><text x="393" y="228">JUL</text><text x="494" y="228">AUG</text><text x="595" y="228">SEP</text><text x="696" y="228">OCT</text></g>
+                    </g>
+                    <g transform="translate(41 46.5)">
+                      <path fill="url(#strata-price-fill)" d="M 0 79.91 C 39.11 39.95 78.22 0 117.33 0 C 156.44 0 195.56 70.58 234.67 70.58 C 273.78 70.58 312.89 45.33 352 45.33 C 391.11 45.33 430.22 73.43 469.33 89.51 C 508.44 105.6 547.56 129.74 586.67 141.82 C 625.78 153.91 664.89 157.95 704 162 V162.5H0Z"/>
+                      <use href="#strata-interface-curve" fill="none" stroke="#2366ff"/>
+                    </g>
+                    <circle cx="191" cy="60" r="5" fill="#dbe9ff" stroke="#4b84ff" stroke-width="2"/>
+                  </svg>
+                  <div class="strata-price-tooltip"><span class="strata-tooltip-month">May</span><div><span>Price</span><b>$1.74B</b></div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="project-demo swap-demo" data-demo>
+            <img draggable="false" src="./projects/portfolio-strata-swap.webp" alt="Strata form for trading USDe and senior USDe" loading="lazy" width="393" height="446">
+            <div class="swap-values" aria-hidden="true" hidden>
+              <div class="swap-tabs"><span>BUY</span><span>SELL</span></div>
+              <div class="swap-token from-token">
+                <span class="swap-buy">USDe <i>$</i></span>
+                <span class="swap-sell">srUSDe <i class="senior-token">$</i></span>
+              </div>
+              <div class="swap-token to-token">
+                <span class="swap-buy">srUSDe <i class="senior-token">$</i></span>
+                <span class="swap-sell">USDe <i>$</i></span>
+              </div>
+              <div class="swap-rate">
+                <span class="swap-buy">1 USDe → 1.006 srUSDe</span>
+                <span class="swap-sell">1 srUSDe → 0.994 USDe</span>
+              </div>
+              <span class="swap-usd from-usd"></span>
+              <span class="swap-usd to-usd"></span>
+              <span class="swap-amount from-amount"></span>
+              <span class="swap-amount to-amount"></span>
+            </div>
+            <button type="button" class="swap-reverse" aria-label="Switch to selling senior USDe" hidden>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 12V4m0 0L3 6.5M5.5 4 8 6.5m2.5-2.5v8m0 0 2.5-2.5M10.5 12 8 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="sparkling">
+        <header class="project-header">
+          <h2>Sparkling</h2>
+          <ul class="tags" aria-label="Disciplines"><li>Mobile</li><li>Web</li></ul>
+        </header>
+        <div class="project-cover">
+          <img draggable="false" src="./projects/portfolio-sparkling.webp" alt="Sparkling website with the headline Trade anything. Right from Telegram." loading="lazy" width="793" height="446">
+        </div>
+      </article>
+    </div>
   </main>
-  <div class="view-control">
-    <button class="view-toggle" type="button" aria-label="Switch to orbit view" title="Switch to orbit view">
-      <svg class="view-orbit-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-      <svg class="view-field-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5h5v5H5zm9 0h5v5h-5zM5 14h5v5H5zm9 0h5v5h-5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-    </button>
+
+  <div class="work-edges" aria-hidden="true">
+    <div class="work-edge work-edge-top"><i></i><i></i><i></i><i></i></div>
+    <div class="work-edge work-edge-bottom"><i></i><i></i><i></i><i></i></div>
   </div>
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-shade"></div>
-    <h1 id="viewer-title" class="sr-only">View artwork</h1>
-    <div class="expanded-card"><img class="expanded-image" alt=""></div>
-    <button class="close-button" type="button" aria-label="Close artwork">
-      <span>Close</span><span class="close-separator" aria-hidden="true">·</span><kbd aria-hidden="true">Esc</kbd>
-    </button>
-  </dialog>
-  <noscript><p class="no-script">Enable JavaScript to explore the gallery.</p></noscript>
+
 </body>
 </html>
