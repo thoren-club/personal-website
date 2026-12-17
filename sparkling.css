@@ -174,9 +174,22 @@
 .sp-pair :is(b, strong) { font-weight: 500; }
 .sp-pair i, .sp-pair em { font-style: normal; }
 .sp-pair svg { display: block; width: 100%; height: 100%; }
-.sp-steps { background: var(--panel, #080808); }
-.sp-instructions, .sp-viewport { font-size: calc(100cqw / 392.5); }
-.sp-instructions { padding: 32em; white-space: nowrap; }
+.sp-viewport { font-size: calc(100cqw / 392.5); }
+.sp-steps { aspect-ratio: 793 / 446; background: var(--panel, #080808); margin-top: 8px; }
+.sp-instructions {
+  /* Three cards fit between the 32px gutters. The finger follows the same stride. */
+  --stride: calc((729em + 14.81em) / 3);
+  --touch-start: 385em;
+  position: relative; height: 100%; margin-inline: 32em; padding-block: 32em;
+  font-size: calc(100cqw / 793); white-space: nowrap; overflow: hidden;
+}
+@media (max-width: 560px) {
+  .sp-steps { aspect-ratio: 392.5 / 446; }
+  .sp-instructions {
+    --stride: 229.57em; --touch-start: 268em;
+    font-size: calc(100cqw / 392.5); overflow: visible;
+  }
+}
 .sp-instructions small {
   display: inline-flex; align-items: center; justify-content: center;
   font: 500 8.64em/2.6 'Geist Mono', monospace; letter-spacing: .04em;
@@ -186,11 +199,11 @@
 .sp-instructions > strong { margin-top: .33em; }
 .sp-instructions p { font-size: 12.34em; line-height: 1.38; color: #ccc; letter-spacing: -.023em; margin-top: .59em; }
 .sp-track {
-  position: absolute; top: 151.7em; left: 32em; display: flex; gap: 14.81em;
+  position: absolute; top: 151.7em; left: 0; display: flex; gap: 14.81em;
   animation: sp-swipe 10s cubic-bezier(.68,0,.2,1) infinite;
 }
 .sp-step {
-  flex: none; width: 214.76em; height: 262.3em; padding: 12.34em;
+  flex: none; width: calc(var(--stride) - 14.81em); height: 262.3em; padding: 12.34em;
   border-radius: 12.34em; background: #fff; color: #050505;
   animation: sp-active 10s ease-in-out infinite;
 }
@@ -200,13 +213,13 @@
 .sp-pattern canvas { display: block; position: absolute; width: 169.4em; }
 .sp-step:nth-child(2) { animation-delay: -5s; }
 .sp-step:nth-child(2) canvas { width: 161em; animation-delay: -5s; }
-.sp-step:nth-child(3) { animation: none; background: #1b1b1b; color: #888; transform: scale(1,.95); }
-.sp-step:not(:last-child) canvas { animation-name: sp-icon-fade; animation-duration: 10s; animation-iteration-count: infinite; }
+.sp-step:nth-child(n+3) { animation: none; background: #1b1b1b; color: #888; transform: scale(1,.95); }
+.sp-step:nth-child(-n+2) canvas { animation-name: sp-icon-fade; animation-duration: 10s; animation-iteration-count: infinite; }
 @keyframes sp-icon-fade { 0%,36%,96%,100% { opacity: 1; } 46%,86% { opacity: .17; } }
-.sp-step:nth-child(3) canvas { opacity: .2; }
+.sp-step:nth-child(n+3) canvas { opacity: .2; }
 @keyframes sp-swipe {
   0%, 36%, 96%, 100% { transform: translateX(0); }
-  46%, 86% { transform: translateX(-229.57em); }
+  46%, 86% { transform: translateX(calc(-1 * var(--stride))); }
 }
 @keyframes sp-active {
   0%, 36%, 96%, 100% { background: #fff; color: #050505; transform: scale(1); }
@@ -234,12 +247,12 @@
   animation: sp-card-swipe 10s cubic-bezier(.68,0,.2,1) infinite, sp-card-press 10s ease infinite;
 }
 @keyframes sp-card-swipe {
-  0%, 31%, 100% { transform: translateX(300em); opacity: 0; }
-  34%, 36% { transform: translateX(300em); opacity: 1; }
-  46%, 47% { transform: translateX(70.43em); opacity: 1; }
-  50%, 81% { transform: translateX(70.43em); opacity: 0; }
-  84%, 86% { transform: translateX(70.43em); opacity: 1; }
-  96%, 97% { transform: translateX(300em); opacity: 1; }
+  0%, 31%, 100% { transform: translateX(var(--touch-start)); opacity: 0; }
+  34%, 36% { transform: translateX(var(--touch-start)); opacity: 1; }
+  46%, 47% { transform: translateX(calc(var(--touch-start) - var(--stride))); opacity: 1; }
+  50%, 81% { transform: translateX(calc(var(--touch-start) - var(--stride))); opacity: 0; }
+  84%, 86% { transform: translateX(calc(var(--touch-start) - var(--stride))); opacity: 1; }
+  96%, 97% { transform: translateX(var(--touch-start)); opacity: 1; }
 }
 @keyframes sp-card-press {
   0%,34%,48%,84%,98%,100% { --sp-pressure: 0; }
@@ -602,13 +615,9 @@
   6%,31%,51%,59%,65.8%,72.4%,77.3%,94.2%,96.6% { --sp-pressure: 1; }
 }
 /* Wallet walkthrough. The same 402px screen and two lens settings as Signals. */
-.sp-wallet { aspect-ratio: 793/446; background: var(--panel,#080808); --loop: 26s; margin-top: 8px; }
-.sp-wallet .sp-viewport { font-size: calc(100cqw / 793); animation-name: sw-mask; }
+.sp-wallet { --loop: 26s; }
+.sp-wallet .sp-viewport { animation-name: sw-mask; }
 .sp-wallet .sp-device { animation-name: sw-camera; }
-@media (max-width: 560px) {
-  .sp-wallet { aspect-ratio: 392.5 / 446; }
-  .sp-wallet .sp-viewport { font-size: calc(100cqw / 392.5); }
-}
 .sp-wallet .sp-home, .sp-wallet .sp-dock > div:last-child :is(svg,rect,.sp-face) { animation: none; }
 .sp-wallet .sp-dock { animation: sw-dock var(--loop) var(--ease) infinite; }
 .sp-wallet .sp-dock::before { animation-name: sw-glow; }

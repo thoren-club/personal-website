@@ -5,6 +5,77 @@ const demoObserver = new IntersectionObserver(entries => {
 const glyphCharacters = "0123456789.,$−-+%WETH";
 const glyphAdvances = [[52,27,48,51,56,52,53,47,48,52,20,18,48,57,35,57,78,90,45,44,56],[56,33,53,53,54,53,55,52,53,55,20,20,56,54,39,54,88,94,54,58,61],[58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58,58]];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+for (const button of document.querySelectorAll('.contacts .message')) {
+  const plane = button.querySelector('.message-plane');
+  let hover = false, focus = false, flight, route;
+  const active = () => !reducedMotion.matches && (hover || focus);
+
+  function fly(path, duration, from, to, easing, iterations = 1) {
+    route = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    route.setAttribute('d', path);
+    const frame = (distance, scale) => ({
+      offsetPath: `path("${path}")`, offsetDistance: distance,
+      transform: `scale(${scale})`,
+      filter: `drop-shadow(0 0 ${scale === 1 ? 0 : .7}px #000)`
+    });
+    flight?.cancel();
+    flight = plane.animate([frame('0%', from), frame('100%', to)],
+      { duration, easing, iterations, fill: 'forwards' });
+  }
+
+  function launch() {
+    // All coordinates are relative to the 16px icon, with the plane at (8, 8).
+    const rect = button.getBoundingClientRect();
+    const icon = plane.parentElement.getBoundingClientRect();
+    const right = rect.right - icon.left + 11;
+    const left = Math.max(8, rect.left - 11) - icon.left;
+    const top = 8 - rect.height / 2 - 16;
+    const bottom = 16 - top;
+    const r = 30;
+    const orbit = [
+      `M48 ${top} H${right-r} Q${right} ${top} ${right} 8`,
+      `Q${right} ${bottom} ${right-r} ${bottom} H${left+r}`,
+      `Q${left} ${bottom} ${left} 8 Q${left} ${top} ${left+r} ${top} Z`
+    ].join(' ');
+    fly(`M8 8 C24 -4 23 ${top} 48 ${top}`, 360, 1, 1.8, 'ease-in');
+    flight.onfinish = () => fly(orbit, 2100, 1.8, 1.8, 'linear', Infinity);
+  }
+
+  function land() {
+    // Leave the orbit along its tangent, even if the pointer leaves mid-takeoff.
+    const progress = flight.effect.getComputedTiming().progress ?? 0;
+    const distance = progress * route.getTotalLength();
+    const { x, y } = route.getPointAtLength(distance);
+    const next = route.getPointAtLength(distance + 1);
+    const scale = new DOMMatrix(getComputedStyle(plane).transform).a;
+    const bend = Math.min(24, Math.hypot(x - 8, y - 8) * .65);
+    const cx = x + (next.x - x) * bend;
+    const cy = y + (next.y - y) * bend;
+    fly(`M${x} ${y} C${cx} ${cy} ${8 - bend * .5} ${8 + bend * .375} 8 8`,
+      200 + bend * 12, scale, 1, 'ease-out');
+    flight.onfinish = reset;
+  }
+
+  function reset() {
+    flight?.cancel();
+    flight = null;
+    if (active()) launch();
+  }
+
+  function update() {
+    if (active()) {
+      if (!flight) launch();
+    } else if (flight && flight.onfinish !== reset) land();
+  }
+
+  button.addEventListener('pointerenter', () => { hover = true; update(); });
+  button.addEventListener('pointerleave', () => { hover = false; update(); });
+  button.addEventListener('focus', () => { focus = button.matches(':focus-visible'); update(); });
+  button.addEventListener('blur', () => { focus = false; update(); });
+  reducedMotion.addEventListener('change', reset);
+}
+
 const glyphAtlas = new Image();
 glyphAtlas.src = './projects/portfolio-number-glyphs.png';
 
