@@ -186,9 +186,7 @@ function startStrataChart() {
   const price = chart.querySelector('.strata-price');
   const length = curve.getTotalLength();
   const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
-  let markerX = 191;
-  let frameId;
-  let followingPointer = false;
+  let markerX;
 
   function curveY(x) {
     let start = 0;
@@ -203,6 +201,8 @@ function startStrataChart() {
   const originY = curveY(191);
 
   function draw(x) {
+    x = Math.max(41, Math.min(745, x));
+    if (x === markerX) return;
     markerX = x;
     const y = curveY(x);
     const bounds = svg.getBoundingClientRect();
@@ -219,29 +219,8 @@ function startStrataChart() {
     tooltipPrice.textContent = '$' + (value / 2509.54 * 1.74).toFixed(2) + 'B';
   }
 
-  plot.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
-    followingPointer = true;
-    cancelAnimationFrame(frameId);
-    const bounds = svg.getBoundingClientRect();
-    const pointerX = (event.clientX - bounds.left) * 746 / bounds.width;
-    draw(Math.max(41, Math.min(pointerX, 745)));
-  });
-  plot.addEventListener('pointerleave', () => { followingPointer = false; });
-  demoObserver.observe(chart);
-  setInterval(() => {
-    if (followingPointer || document.hidden || !chart.classList.contains('is-visible') || reducedMotion.matches) return;
-    const from = markerX;
-    const to = from < 234 ? 276 : 191;
-    const started = performance.now();
-    function move(now) {
-      const progress = Math.min(1, (now - started) / 1350);
-      const eased = progress * progress * (3 - 2 * progress);
-      draw(from + (to - from) * eased);
-      if (progress < 1) frameId = requestAnimationFrame(move);
-    }
-    frameId = requestAnimationFrame(move);
-  }, 3000);
+  draw(191);
+  return { svg, plot, card, draw };
 }
 
 function startStrataNumbers() {
@@ -249,6 +228,7 @@ function startStrataNumbers() {
   const overlay = swap.querySelector('.swap-values');
   const reverse = swap.querySelector('.swap-reverse');
   const arrows = reverse.querySelector('svg');
+  const [buy,sell] = swap.querySelectorAll('.swap-tabs button');
   const input = overlay.querySelector('.from-amount');
   const output = overlay.querySelector('.to-amount');
   const estimates = overlay.querySelectorAll('.swap-usd');
@@ -268,11 +248,13 @@ function startStrataNumbers() {
     for (const field of estimates) field.textContent = estimate;
   }
 
-  function changeDirection() {
-    if (switching) return;
+  function changeDirection(control) {
+    if (switching || (control===sell && selling) || (control===buy && !selling)) return;
     function swapAssets() {
       selling = !selling;
       swap.classList.toggle('is-selling', selling);
+      buy.setAttribute('aria-pressed', !selling);
+      sell.setAttribute('aria-pressed', selling);
       reverse.setAttribute('aria-label', selling ? 'Switch to buying senior USDe' : 'Switch to selling senior USDe');
       const target = Number(selling);
       animateValue(sellProgress, target, progress => {
@@ -281,7 +263,8 @@ function startStrataNumbers() {
         if (progress === target) switching = false;
       }, 720);
     }
-    if (reducedMotion.matches) {
+    if (control !== reverse || reducedMotion.matches) {
+      switching = true;
       swapAssets();
       return;
     }
@@ -297,14 +280,118 @@ function startStrataNumbers() {
   }
 
   startAnimatedValues(swap, [0, 75, 125, 250, 125, 75], draw, 2400);
-  reverse.addEventListener('click', changeDirection);
-  setInterval(() => {
-    if (!document.hidden && swap.classList.contains('is-visible') && !reducedMotion.matches && !swap.matches(':focus-within')) {
-      changeDirection();
-    }
-  }, 7800);
+  for (const control of [buy,sell,reverse]) {
+    control.addEventListener('click', ()=>changeDirection(control));
+  }
   overlay.hidden = false;
   reverse.hidden = false;
+  return { buy, sell, reverse, changeDirection };
+}
+
+// The chart and the order form share one pointer across the gap between cards.
+function startStrataPair() {
+  const pair = document.querySelector('#strata .project-pair');
+  const cursor = makeStrataCursor(pair);
+  const { svg, plot: plotElement, card, draw } = startStrataChart();
+  const { buy, sell, reverse, changeDirection } = startStrataNumbers();
+  const clicks = [4390, 7070];
+  let visible = false, manual = false, frame, start, action, path, scale, plot, controls;
+  let tabButton, hovered;
+
+  function layout() {
+    const bounds = pair.getBoundingClientRect();
+    scale = bounds.width / 793;
+    if (!scale) return;
+    function rect(el) {
+      const r = el.getBoundingClientRect();
+      return { x:(r.left-bounds.left)/scale, y:(r.top-bounds.top)/scale,
+               w:r.width/scale, h:r.height/scale };
+    }
+    plot = rect(svg);
+    controls = [buy,sell,reverse].map(el=>({ el, ...rect(el) }));
+    plot.right = rect(card).w;
+    const tab = controls.find(r=>r.el===tabButton) || controls[1];
+    const flip = controls[2];
+    const sx = tab.x + tab.w*.57, sy = tab.y + tab.h*.55;
+    const fx = flip.x + flip.w*.46, fy = flip.y + flip.h*.52;
+    const y = plot.y;
+    path = strataPath(148,y+97,[
+      [280,920, 153,y+78, 179,y+55, 207,y+63],
+      [1160,2100, 238,y+71, 297,y+123, 332,y+114],
+      [2380,2880, 312,y+112, 286,y+107, 268,y+101],
+      [3250,4040, 335,y+91, 522,86, sx-12,sy+4],
+      [4070,4230, sx-7,sy+2, sx-2,sy, sx,sy],
+      [4860,5470, sx+18,sy+10, 727,146, 712,166],
+      [6030,6700, 696,176, fx+26,fy-12, fx+5,fy-3],
+      [6740,6910, fx+2,fy-3, fx,fy-1, fx,fy],
+      [7580,8260, fx-18,fy+8, 504,288, 440,301],
+      [8420,9250, 361,312, 246,y+46, 148,y+97]
+    ]);
+  }
+  function hover(button) {
+    if (hovered === button) return;
+    hovered?.classList.remove('st-hover');
+    hovered = button;
+    hovered?.classList.add('st-hover');
+    cursor.classList.toggle('is-hand', !!button);
+  }
+  function tick(now) {
+    start ??= now;
+    if (now-start >= 10000) { start = now; action = 0; }
+    const t = now-start;
+    const [x,y] = path(t);
+    const target = controls.find(r=>x>=r.x && x<=r.x+r.w && y>=r.y && y<=r.y+r.h);
+    hover(target?.el);
+    if (action < clicks.length && t >= clicks[action]) {
+      changeDirection(action === 0 ? tabButton : reverse);
+      action++;
+    }
+    if (x < plot.right && x >= plot.x && y >= plot.y && y < plot.y+plot.h) {
+      draw((x-plot.x)*746/plot.w);
+    }
+    moveStrataCursor(cursor,x*scale,y*scale,t,clicks,scale*793/1440);
+    frame = requestAnimationFrame(tick);
+  }
+  function play() {
+    cancelAnimationFrame(frame);
+    cursor.hidden = true;
+    if (controls) hover(null);
+    if (!visible || manual || document.hidden || reducedMotion.matches) return;
+    tabButton = sell.getAttribute('aria-pressed') === 'true' ? buy : sell;
+    layout();
+    start = null;
+    action = 0;
+    frame = requestAnimationFrame(tick);
+  }
+  function takeOver() {
+    if (!manual) { manual = true; play(); }
+  }
+  pair.addEventListener('pointermove', event=>{
+    if (event.pointerType === 'touch') return;
+    takeOver();
+    if (plotElement.contains(event.target)) {
+      const r = svg.getBoundingClientRect();
+      draw((event.clientX-r.left)*746/r.width);
+    }
+  });
+  function resume() {
+    if (manual && !pair.matches(':focus-within, :hover')) {
+      manual = false;
+      play();
+    }
+  }
+  pair.addEventListener('pointerleave', resume);
+  pair.addEventListener('focusin', takeOver);
+  pair.addEventListener('focusout', ()=>requestAnimationFrame(resume));
+  pair.addEventListener('pointerdown', takeOver);
+  new ResizeObserver(layout).observe(pair);
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+    if (!entry.isIntersecting) manual = false;
+    play();
+  }, {threshold:[0,.2]}).observe(pair);
+  document.addEventListener('visibilitychange',play);
+  reducedMotion.addEventListener('change',play);
 }
 
 function startWorkEdges() {
@@ -409,8 +496,150 @@ function startSmoothScroll() {
   reducedMotion.addEventListener('change', stop);
 }
 
-startStrataChart();
-startStrataNumbers();
+function setupOrbitCursor() {
+  const toggle = document.querySelector('.mark-toggle');
+  const fine = matchMedia('(any-pointer: fine)');
+  const root = document.documentElement;
+  // SVG source order is top, left, right, bottom. Follow the outline clockwise.
+  const [top, left, right, bottom] = toggle.querySelectorAll('rect');
+  const parts = [top, right, bottom, left];
+  const dots = parts.map(() => {
+    const dot = document.createElement('div');
+    dot.className = 'orbit-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    return dot;
+  });
+  let enabled = false, frame = 0, target = null, launching = false;
+  let x, y, start, duration, origin;
+  const quarter = Math.PI / 2;
+  let angle = -quarter, initialAngle, offset;
+  const points = dots.map(() => ({ x: 0, y: 0, sx: 1, sy: 1 }));
+
+  function markPart(part) {
+    const r = part.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, sx: r.width / 6, sy: r.height / 6 };
+  }
+
+  function transitionTo(next, ms) {
+    target = next;
+    start = performance.now();
+    duration = ms;
+    origin = points.map(point => ({ ...point }));
+    initialAngle = angle;
+    if (target) {
+      // Take the nearest quarter turn so the squares never cross on the way in.
+      const first = target === toggle ? -quarter : -1.5 * quarter;
+      const turns = Math.round((angle - first) / quarter);
+      offset = ((turns % 4) + 4) % 4;
+      angle = first + turns * quarter;
+    }
+  }
+
+  function schedule() {
+    if (!frame && dots[0].isConnected) frame = requestAnimationFrame(draw);
+  }
+
+  function draw(now) {
+    frame = 0;
+    const home = target === toggle ? parts.map(markPart) : null;
+    const box = !home && target?.getBoundingClientRect();
+    const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+    const ease = 1 - (1 - progress) ** 3;
+    if (!target) angle = initialAngle + (reducedMotion.matches ? 0 : (now - start) * Math.PI / 4500);
+    for (let i = 0; i < dots.length; i++) {
+      const theta = angle + i * quarter;
+      const slot = (i + offset) % 4;
+      let tx, ty, sx = 1, sy = 1;
+      if (home) {
+        ({ x: tx, y: ty, sx, sy } = home[slot]);
+      } else if (box) {
+        tx = slot === 0 || slot === 3 ? box.left - 4 : box.right + 4;
+        ty = slot < 2 ? box.top - 4 : box.bottom + 4;
+      } else {
+        tx = x + 10 * Math.cos(theta);
+        ty = y + 10 * Math.sin(theta);
+      }
+      const point = points[i];
+      point.x = origin[i].x + (tx - origin[i].x) * ease;
+      point.y = origin[i].y + (ty - origin[i].y) * ease;
+      point.sx = origin[i].sx + (sx - origin[i].sx) * ease;
+      point.sy = origin[i].sy + (sy - origin[i].sy) * ease;
+      dots[i].style.transform = `translate3d(${point.x}px, ${point.y}px, 0) scale(${point.sx}, ${point.sy})`;
+    }
+    if (progress < 1 || (!target && !reducedMotion.matches)) schedule();
+  }
+
+  function track(element) {
+    const control = element?.closest('a[href], button:enabled, [role="button"]:not([aria-disabled="true"])');
+    if (control !== toggle) launching = false;
+    const next = launching ? null : control ?? null;
+    if (next !== target) transitionTo(next, next && next !== toggle ? 115 : 160);
+    schedule();
+  }
+
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    root.classList.remove('orbit-active');
+    dots.forEach(dot => dot.remove());
+  }
+
+  function follow(event, launch = false) {
+    if (event.pointerType === 'touch') return hide();
+    x = event.clientX;
+    y = event.clientY;
+    if (!enabled) return;
+    if (!dots[0].isConnected) {
+      launching = launch && toggle.contains(event.target);
+      angle = -quarter;
+      offset = 0;
+      parts.forEach((part, i) => {
+        points[i] = launching ? markPart(part) : { x, y, sx: 1, sy: 1 };
+      });
+      transitionTo(null, launching ? 260 : 1);
+      document.body.append(...dots);
+      root.classList.add('orbit-active');
+      draw(start);
+    }
+    track(event.target);
+  }
+
+  function refresh() {
+    if (dots[0].isConnected) track(document.elementFromPoint(x, y));
+  }
+
+  function setEnabled(value) {
+    enabled = value;
+    toggle.setAttribute('aria-pressed', String(value));
+    if (!enabled) hide();
+  }
+
+  toggle.disabled = !fine.matches;
+  fine.addEventListener('change', () => {
+    toggle.disabled = !fine.matches;
+    if (toggle.disabled) setEnabled(false);
+  });
+  toggle.addEventListener('click', event => {
+    if (event.pointerType === 'touch') return;
+    setEnabled(!enabled);
+    if (enabled && event.detail) follow(event, true);
+    else if (enabled && x != null) follow({ clientX: x, clientY: y, target: document.elementFromPoint(x, y) });
+  });
+  document.addEventListener('keydown', event => {
+    if (enabled && event.key === 'Escape') setEnabled(false);
+  });
+  document.addEventListener('pointermove', follow, { passive: true });
+  document.addEventListener('pointerdown', follow, { passive: true });
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) hide(); });
+  document.addEventListener('scroll', refresh, { capture: true, passive: true });
+  window.addEventListener('resize', refresh);
+  window.addEventListener('blur', hide);
+  window.addEventListener('pagehide', hide);
+  reducedMotion.addEventListener('change', refresh);
+}
+
+setupOrbitCursor();
+startStrataPair();
 startWorkEdges();
 startSmoothScroll();
 glyphAtlas.decode().then(() => {
@@ -451,11 +680,4 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
   }
 
   setTimeout(advance, 4000);
-}
-
-for (const track of document.querySelectorAll('.artwork-track')) {
-  const duplicate = track.firstElementChild.cloneNode(true);
-  duplicate.setAttribute('aria-hidden', 'true');
-  track.append(duplicate);
-  track.classList.add('is-looping');
 }

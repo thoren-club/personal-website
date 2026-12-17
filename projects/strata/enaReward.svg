@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logo/ethena" clip-path="url(#clip0_0_77)">
+<path id="Vector" d="M10.0047 0.205532H10.005C15.4029 0.205532 19.7788 4.5814 19.7788 9.97933V9.97969C19.7788 15.3776 15.4029 19.7535 10.005 19.7535H10.0047C4.60675 19.7535 0.230887 15.3776 0.230887 9.97969V9.97933C0.230887 4.5814 4.60675 0.205532 10.0047 0.205532Z" fill="#101214" stroke-width="0.360054" stroke="#101214"/>
+<path id="Vector_2" d="M10.005 0.0255049H10.0046C4.50729 0.0255049 0.0508211 4.48197 0.0508211 9.97933V9.97969C0.0508211 15.477 4.50729 19.9335 10.0046 19.9335H10.005C15.5023 19.9335 19.9588 15.477 19.9588 9.97969V9.97933C19.9588 4.48197 15.5023 0.0255049 10.005 0.0255049Z" fill="url(#paint0_radial_0_77)" fill-opacity="0.7"/>
+<path id="Vector_3" d="M10.0047 0.207811H10.0051C15.4017 0.207811 19.7765 4.58266 19.7765 9.97933V9.97969C19.7765 15.3763 15.4017 19.7512 10.0051 19.7512H10.0047C4.60803 19.7512 0.233179 15.3763 0.233179 9.97969V9.97933C0.233179 4.58266 4.60803 0.207811 10.0047 0.207811Z" stroke-width="0.364612" stroke="url(#paint1_linear_0_77)"/>
+<path id="Vector_4" d="M7.82674 5.3501H7.61465L7.4771 5.51158L3.92689 9.68158L3.67347 9.97928L3.92689 10.2769L7.4771 14.4469L7.61465 14.6085H7.82674H14.2184H14.6776V14.1493V11.4983H13.7592V13.6901H8.83093L11.7806 10.2796L12.0404 9.97928L11.7806 9.67887L8.83093 6.26846H13.7592V8.46025H14.6776V5.80928V5.3501H14.2184H7.82674ZM7.82945 6.51443L4.87959 9.97928L7.82945 13.4441L10.8261 9.97928L7.82945 6.51443Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_77" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.0262 2.93233) rotate(90) scale(20.9873 14.773)">
+<stop offset="0.03125" stop-color="#3A3A3A"/>
+<stop offset="1" stop-color="#1C1C1C"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_77" x1="10.0048" y1="-0.162308" x2="10.0048" y2="20.1213" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#111111"/>
+</linearGradient>
+<clipPath id="clip0_0_77">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

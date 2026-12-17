@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/mirror">
+<g id="Vector">
+<path d="M3.58984 8.00191C3.58984 4.69144 6.27351 2.00777 9.58398 2.00777C12.8945 2.00777 15.5781 4.69144 15.5781 8.00191V17.9921H3.58984V8.00191Z" fill="url(#paint0_linear_0_731)"/>
+<mask id="stroke0_0_731" fill="white">
+<path d="M3.58984 8.00191C3.58984 4.69144 6.27351 2.00777 9.58398 2.00777C12.8945 2.00777 15.5781 4.69144 15.5781 8.00191V17.9921H3.58984V8.00191Z"/>
+</mask>
+<path d="M3.58984 8.00191C3.58984 4.69144 6.27351 2.00777 9.58398 2.00777C12.8945 2.00777 15.5781 4.69144 15.5781 8.00191V17.9921H3.58984V8.00191Z" stroke-width="1.66667" stroke="#DBDEE1" mask="url(#stroke0_0_731)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_731" x1="6.21228" y1="3.53009" x2="15.7853" y2="17.8537" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#0F1114"/>
+</linearGradient>
+</defs>
+</svg>

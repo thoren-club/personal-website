@@ -12,20 +12,127 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./showcase.css">
+  <link rel="stylesheet" href="./strata.css">
+  <script src="./strata.js" defer></script>
+  <link rel="stylesheet" href="./sparkling.css">
+  <script src="./sparkling.js" defer></script>
   <script src="./projects.js" defer></script>
   <script src="./showcase.js" defer></script>
+<!-- CoolShapes / rectangles-6, wheels-4, flowers-3, stars-13 (monochrome), https://coolshap.es/
+Phosphor / diamonds-four-fill, https://github.com/phosphor-icons/core
+MIT License
+
+Copyright (c) 2024 Coolshapes
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </head>
 <body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="tag-product" viewBox="0 0 200 200">
+      <path fill-rule="evenodd" d="M120 0H80v51.716L43.431 15.147 15.148 43.431 51.716 80H0v40h51.716l-36.569 36.568 28.285 28.285L80 148.284V200h40v-51.716l36.569 36.569 28.284-28.284L148.284 120H200V80h-51.716l36.569-36.569-28.284-28.284L120 51.716V0z" clip-rule="evenodd"></path>
+    </symbol>
+    <symbol id="tag-web" viewBox="0 0 200 200">
+      <path d="M200 50c0-27.614-22.386-50-50-50s-50 22.386-50 50c0-27.614-22.386-50-50-50S0 22.386 0 50s22.386 50 50 50c-27.614 0-50 22.386-50 50s22.386 50 50 50 50-22.386 50-50c0 27.614 22.386 50 50 50s50-22.386 50-50c0-27.608-22.375-49.989-49.98-50C177.625 99.99 200 77.608 200 50z"></path>
+    </symbol>
+    <symbol id="tag-graphic" viewBox="12 12 232 232">
+      <path d="M82.34,69.66a8,8,0,0,1,0-11.32l40-40a8,8,0,0,1,11.32,0l40,40a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32,0Zm51.32,76.68a8,8,0,0,0-11.32,0l-40,40a8,8,0,0,0,0,11.32l40,40a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0,0-11.32Zm104-24-40-40a8,8,0,0,0-11.32,0l-40,40a8,8,0,0,0,0,11.32l40,40a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,237.66,122.34Zm-128,0-40-40a8,8,0,0,0-11.32,0l-40,40a8,8,0,0,0,0,11.32l40,40a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,109.66,122.34Z"/>
+    </symbol>
+    <symbol id="tag-mobile" viewBox="0 0 200 200">
+      <path d="M2.178 12.427C.158 5.905-.85 2.644.897.897 2.644-.85 5.905.159 12.427 2.177l50.984 15.781a24.58 24.58 0 0116.213 16.213L100 100 34.17 79.624a24.58 24.58 0 01-16.213-16.213L2.178 12.427z"></path> <path d="M100.002 100l65.826 20.375a24.578 24.578 0 0116.213 16.213l15.781 50.984c2.019 6.522 3.028 9.783 1.281 11.53-1.748 1.748-5.009.738-11.53-1.28l-50.984-15.781a24.58 24.58 0 01-16.213-16.213l-20.375-65.827-20.375 65.828a24.582 24.582 0 01-16.213 16.213l-50.984 15.78c-6.522 2.019-9.783 3.028-11.53 1.281-1.748-1.747-.739-5.008 1.28-11.53l15.78-50.984a24.58 24.58 0 0116.214-16.213L100 100l20.376-65.828a24.58 24.58 0 0116.213-16.213l50.984-15.78c6.522-2.02 9.783-3.029 11.53-1.281 1.747 1.747.738 5.008-1.281 11.53l-15.78 50.984a24.582 24.582 0 01-16.213 16.213L100.002 100z"></path>
+    </symbol>
+  </svg>
   <main class="portfolio">
     <aside class="profile" aria-labelledby="name">
       <header class="profile-header">
-        <h1 id="name">Gleb Zyablov</h1>
-        <span class="availability">Available</span>
+        <h1 id="name">
+          <button type="button" class="mark-toggle" aria-label="Toggle orbit cursor" aria-pressed="false" disabled>
+            <svg class="name-mark" aria-hidden="true" viewBox="0 0 100 100" width="24" height="24" fill="currentColor">
+              <rect x="25" width="50" height="25"/>
+              <rect y="25" width="25" height="50"/>
+              <rect x="75" y="25" width="25" height="50"/>
+              <rect x="25" y="75" width="50" height="25"/>
+            </svg>
+          </button>
+          <span>Gleb Zyablov</span>
+        </h1>
+        <span class="availability">Available Q1</span>
       </header>
+      <script>
+        // The two groups share the same four SVG rectangles. The second stays
+        // attached to the name even if the visitor scrolls during the intro.
+        (() => {
+          const motion = matchMedia('(prefers-reduced-motion: reduce)');
+          const mark = document.querySelector('.name-mark');
+          if (motion.matches || !mark.animate || location.hash || scrollY ||
+              performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+          const center = mark.cloneNode(true);
+          center.setAttribute('class', 'intro-mark');
+          document.body.append(center);
+          document.documentElement.classList.add('intro');
+
+          const lift = (innerHeight / 2 + 160) * 100 / center.getBoundingClientRect().width;
+          const drop = 180 * 100 / mark.getBoundingClientRect().width;
+          const still = 'translate(0px, 0px) scale(1, 1)';
+          const animations = [];
+          const lanes = [34, 2, 98, 66];
+          for (const [i, part] of Array.from(mark.children).entries()) {
+            const box = part.getBBox();
+            const x = box.x + box.width / 2;
+            const y = box.y + box.height / 2;
+            // Each line keeps its own lane on both sides of the top edge.
+            const line = (cx, cy, w, h) =>
+              `translate(${cx - x}px, ${cy - y}px) scale(${w / box.width}, ${h / box.height})`;
+            const lane = lanes[i];
+            const delay = i * 36;
+            animations.push(center.children[i].animate([
+              { transform: still, easing: 'cubic-bezier(.58,0,.36,1)' },
+              { transform: line(lane, y - 25, 4, 107), offset: .43, easing: 'cubic-bezier(.5,0,.78,.45)' },
+              { transform: line(lane, -lift, 3, 240) }
+            ], { delay: 310 + delay, duration: 540, fill: 'both' }));
+
+            const entry = 50 + (lane - 50) * .78;
+            animations.push(part.animate([
+              { transform: line(entry, -drop, 10, 300), easing: 'cubic-bezier(.16,.55,.3,1)' },
+              { transform: line(entry, y - 55, 10, 155), offset: .50, easing: 'cubic-bezier(.28,.65,.25,1)' },
+              { transform: still }
+            ], { delay: 860 + delay, duration: 560, fill: 'backwards' }));
+          }
+
+          function finish() {
+            motion.removeEventListener('change', finish);
+            window.removeEventListener('pagehide', finish);
+            document.documentElement.classList.remove('intro');
+            center.remove();
+            for (const animation of animations) animation.cancel();
+          }
+          motion.addEventListener('change', finish);
+          window.addEventListener('pagehide', finish);
+          animations.at(-1).onfinish = finish;
+        })();
+      </script>
       <div class="bio">
-        <p>Multidisciplinary designer specializing in UX/UI, graphic design, and branding.</p>
-        <p>Working in product design since 2021, primarily focused on DeFi, trading platforms, and data-intensive interfaces.</p>
-        <p>Covering the entire design process, from brand identity and visual direction to product interfaces, scalable design systems, and developer handoff with ready-to-use React components.</p>
+        <p>Independent product designer working with startups and established teams.</p>
+        <p>Focused on fintech, Web3, and complex digital products.</p>
+        <p>From brand identity to interactive prototypes.</p>
       </div>
       <nav class="contacts" aria-label="Contact">
         <a class="message" href="https://t.me/thorenclub" target="_blank" rel="noopener noreferrer">
@@ -46,7 +153,11 @@
       <article class="project" id="wcm">
         <header class="project-header">
           <h2>World Markets®</h2>
-          <ul class="tags" aria-label="Disciplines"><li>Product</li><li>Web</li><li>Graphic</li></ul>
+          <ul class="tags" aria-label="Disciplines">
+            <li><svg aria-hidden="true"><use href="#tag-product"/></svg>Product</li>
+            <li><svg aria-hidden="true"><use href="#tag-web"/></svg>Web</li>
+            <li><svg aria-hidden="true"><use href="#tag-graphic"/></svg>Graphic</li>
+          </ul>
         </header>
         <div class="screen-gallery" data-gallery="wcm" aria-label="World Markets screens">
           <div class="screen-stage">
@@ -78,36 +189,84 @@
               <div class="markets-list">
                 <div class="markets-caption">
                   <h3 id="directional-heading">Directional</h3>
-                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc">₿</i><i class="market-coin coin-eth">♦</i><i class="market-coin coin-sol">≋</i><b>+43</b></span>
+                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc" aria-hidden="true"></i><i class="market-coin coin-eth" aria-hidden="true"></i><i class="market-coin coin-sol" aria-hidden="true"></i><b>+43</b></span>
                   <p>Price risk, long or short. Funding is what holding costs.</p>
                 </div>
                 <table class="markets-table directional-table" aria-labelledby="directional-heading">
                   <colgroup><col style="width:21.5%"><col style="width:8%"><col style="width:8.7%"><col style="width:9.3%"><col style="width:13.2%"><col style="width:15%"><col style="width:12%"><col></colgroup>
                   <thead><tr><th>Market</th><th>↕ &nbsp; Last</th><th>24h</th><th>Vol. 24h</th><th>Funding / Accrual</th><th>Lend / Borrow</th><th>Source</th><th>Issuer</th></tr></thead>
                   <tbody>
-                    <tr><th scope="row"><i class="market-coin coin-btc">₿</i><span>BTC<small>Bitcoin</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="btc">$77,802</span></td><td><strong>↑ 1.8%</strong></td><td>$34.6B</td><td>+0.6%</td><td>0.006% / 0.018%</td><td>Redstone ↗</td><td>coinbase</td></tr>
-                    <tr><th scope="row"><i class="market-coin coin-empty">☆</i><span>ETH<small>Ethereum</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="eth">$2,411</span></td><td><strong class="market-negative">↓ 2.6%</strong></td><td>$16.8B</td><td>+1.0%</td><td>0.010% / 0.030%</td><td>Redstone ↗</td><td>coinbase</td></tr>
-                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-sol">≋</i><span>SOL<small>Solana</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="sol">$99.52</span></td><td><strong>↑ 3.5%</strong></td><td>$4.1B</td><td>+1.4%</td><td>0.014% / 0.042%</td><td>Redstone ↗</td><td>coinbase</td></tr>
-                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-xrp">♦</i><span>XRP<small>XRP</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="xrp">$1.34</span></td><td><strong>↑ 3.1%</strong></td><td>$2.9B</td><td>−0.4%</td><td>−0.004% / −0.012%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr><th scope="row"><i class="market-coin coin-btc" aria-hidden="true"></i><span>BTC<small>Bitcoin</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="btc">$77,802</span></td><td><strong>↑ 1.8%</strong></td><td>$34.6B</td><td>+0.6%</td><td>0.006% / 0.018%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr><th scope="row"><i class="market-coin coin-eth" aria-hidden="true"></i><span>ETH<small>Ethereum</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="eth">$2,411</span></td><td><strong class="market-negative">↓ 2.6%</strong></td><td>$16.8B</td><td>+1.0%</td><td>0.010% / 0.030%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-sol" aria-hidden="true"></i><span>SOL<small>Solana</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="sol">$99.52</span></td><td><strong>↑ 3.5%</strong></td><td>$4.1B</td><td>+1.4%</td><td>0.014% / 0.042%</td><td>Redstone ↗</td><td>coinbase</td></tr>
+                    <tr class="market-nested"><th scope="row"><i class="market-coin coin-xrp" aria-hidden="true"></i><span>XRP<small>XRP</small></span><i class="market-trade-icons" aria-hidden="true"><b>↔</b><b>$</b><b>◕</b></i></th><td><span class="market-price" data-ticker="xrp">$1.34</span></td><td><strong>↑ 3.1%</strong></td><td>$2.9B</td><td>−0.4%</td><td>−0.004% / −0.012%</td><td>Redstone ↗</td><td>coinbase</td></tr>
                   </tbody>
                 </table>
                 <div class="markets-caption">
                   <h3 id="yield-heading">Dollar Yield</h3>
-                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc">₿</i><i class="market-coin coin-eth">♦</i><i class="market-coin coin-sol">≋</i><b>+43</b></span>
+                  <span class="market-badges" aria-hidden="true"><i class="market-coin coin-btc" aria-hidden="true"></i><i class="market-coin coin-eth" aria-hidden="true"></i><i class="market-coin coin-sol" aria-hidden="true"></i><b>+43</b></span>
                   <p>Accrues in the price of the asset — nothing is paid out to you.</p>
                 </div>
                 <table class="markets-table yield-table" aria-labelledby="yield-heading">
                   <colgroup><col style="width:23%"><col style="width:8.4%"><col style="width:8.6%"><col style="width:14.7%"><col style="width:15.5%"><col style="width:12%"><col style="width:6.5%"><col></colgroup>
                   <thead><tr><th>Market</th><th>Price</th><th>Yield</th><th>Paid by</th><th>Net of Borrow</th><th>Lend / Borrow</th><th>Liquidity</th><th>Issuer</th></tr></thead>
-                  <tbody><tr><th scope="row"><i class="market-coin coin-btc">₿</i><span>yUSD<small>World savings dollar — Spot, Loan</small></span></th><td>$1.0400</td><td><strong>12.40%</strong></td><td>Borrower Interest</td><td><strong>+5.60%</strong><small>$560 per $10k</small></td><td>6.10 / 8.30%</td><td>$182M</td><td>coinbase</td></tr></tbody>
+                  <tbody><tr><th scope="row"><i class="market-coin coin-btc" aria-hidden="true"></i><span>yUSD<small>World savings dollar — Spot, Loan</small></span></th><td>$1.0400</td><td><strong>12.40%</strong></td><td>Borrower Interest</td><td><strong>+5.60%</strong><small>$560 per $10k</small></td><td>6.10 / 8.30%</td><td>$182M</td><td>coinbase</td></tr></tbody>
                 </table>
                 <span class="markets-scroll-indicator" aria-hidden="true"></span>
               </div>
             </section>
           </div>
-          <div class="project-demo position-demo" data-demo>
-            <img draggable="false" src="./projects/portfolio-wm-position.webp" alt="WETH position with illustrative yield, balance, and margin values" loading="lazy" width="393" height="446">
-            <div class="position-values" aria-hidden="true" hidden>
+          <div class="project-demo position-demo" data-demo role="img" aria-label="WETH position with illustrative yield, balance, and margin values">
+            <div class="position-values" aria-hidden="true">
+              <svg class="position-card" viewBox="0 0 360 475" fill="none">
+                <rect x=".5" y=".5" width="359" height="474" rx="9.5" fill="#0f0f0f" stroke="#1d1d1d"/>
+                <image href="./projects/demo-weth.svg" x="16" y="20" width="36" height="36"/>
+                <path d="M117 33l9-9m-8 0h8v8M67 52l3-3m-2 6-1 1a3 3 0 0 1-4-4l2-2a3 3 0 0 1 4 0m0-3 1-1a3 3 0 0 1 4 4l-2 2a3 3 0 0 1-4 0" stroke="#a3a3a3" stroke-linecap="round"/>
+                <rect x="212" y="17" width="75" height="24" rx="4" fill="#1d1d1d"/>
+                <rect x="293" y="17" width="51" height="24" rx="4" fill="#1d1d1d"/>
+                <path d="M16 171.5H344" stroke="#303030" stroke-dasharray="4 4"/>
+                <g stroke="#333">
+                  <rect x="215.5" y="182.5" width="23" height="23" rx="3"/>
+                  <rect x="16.5" y="415.5" width="43" height="43" rx="5.5"/>
+                  <rect x="68.5" y="415.5" width="43" height="43" rx="5.5"/>
+                  <rect x="120.5" y="415.5" width="223" height="43" rx="5.5"/>
+                </g>
+                <rect x="16.5" y="361.5" width="327" height="33" rx="3.5" stroke="#1d1d1d"/>
+                <path d="M223 194h8m-4-4v8m107-2 4-4 4 4" stroke="#a3a3a3" stroke-linecap="round"/>
+                <path d="M31 437h14m38 0h14m-7-7v14" stroke="#eee" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="19" cy="223" r="3" fill="#eee"/>
+                <circle cx="162" cy="223" r="3" fill="#a379e4"/>
+                <circle cx="267" cy="223" r="3" fill="#ff9518"/>
+                <path d="M16 264.5H228" stroke="#eee"/>
+                <path d="M230 264.5H306" stroke="#a379e4"/>
+                <path d="M308 264.5H344" stroke="#ff9518"/>
+                <g fill="#eee" font-weight="500">
+                  <text x="60" y="36" font-size="20" textLength="49" lengthAdjust="spacingAndGlyphs">WETH</text>
+                  <g text-anchor="middle">
+                    <text x="249.5" y="34">Yield Spot</text>
+                    <text x="318.5" y="34">Loans</text>
+                    <text x="232" y="442" font-size="16">Unwind</text>
+                  </g>
+                </g>
+                <g fill="#a3a3a3">
+                  <text x="78" y="56">0xC02a...6Cc2</text>
+                  <text x="16" y="199" font-size="16">Margin</text>
+                  <text x="16" y="292">Net Market Value</text>
+                  <text x="16" y="318">Price Risk (12%)</text>
+                  <text x="16" y="344">Lending Haircut (2% of Lent value)</text>
+                  <text x="24" y="383" font-size="16">Margin Adjustments</text>
+                  <g font-size="12" letter-spacing=".3">
+                    <text x="16" y="87">ASSET YIELD</text>
+                    <rect x="96" y="80" width="4" height="4" fill="#333"/>
+                    <text x="106" y="87">APY</text>
+                    <text x="344" y="82" text-anchor="end">NET BALANCE</text>
+                    <text x="343" y="132" text-anchor="end">NET MARKET VALUE</text>
+                    <text x="28" y="227">SPOT</text>
+                    <text x="171" y="227">LENT</text>
+                    <text x="344" y="227" text-anchor="end">BORROWED</text>
+                  </g>
+                </g>
+              </svg>
               <span class="position-apy" data-value="apy"></span>
               <span class="position-value" style="--y:106.76;--x:227;--end:328.39" data-value="balance"></span>
               <span class="position-value" style="--y:148.23;--x:246;--end:327.39" data-value="market"></span>
@@ -122,26 +281,19 @@
             </div>
           </div>
         </div>
-        <div class="artwork-strip" role="region" aria-label="World Markets campaign artwork" tabindex="0">
-          <div class="artwork-track">
-            <div class="artwork-sequence">
-              <img draggable="false" src="./projects/portfolio-wm-mega.webp" alt="World Markets and MegaETH campaign with a rabbit and a globe" loading="lazy" width="679" height="382">
-              <img draggable="false" src="./projects/wcm-hype.webp" alt="World Markets HYPE launch artwork" loading="lazy" width="1024" height="576">
-              <img draggable="false" src="./projects/wcm-rwa.webp" alt="World Markets and RWA.xyz campaign artwork" loading="lazy" width="1024" height="576">
-            </div>
-          </div>
-        </div>
       </article>
 
       <article class="project" id="strata">
         <header class="project-header">
           <h2>Strata</h2>
-          <ul class="tags" aria-label="Disciplines"><li>Product</li><li>Web</li><li>Graphic</li></ul>
+          <ul class="tags" aria-label="Disciplines">
+            <li><svg aria-hidden="true"><use href="#tag-product"/></svg>Product</li>
+            <li><svg aria-hidden="true"><use href="#tag-web"/></svg>Web</li>
+            <li><svg aria-hidden="true"><use href="#tag-graphic"/></svg>Graphic</li>
+          </ul>
         </header>
-        <div class="screen-gallery" data-gallery="strata" aria-label="Strata screens">
-          <div class="screen-stage">
-            <img draggable="false" class="screen-image" src="./projects/portfolio-strata-points.webp" alt="Strata points dashboard with season stats and earning activities" loading="lazy" width="1440" height="1024">
-          </div>
+        <div class="screen-gallery screen-stage st-frame">
+          <div class="st-demo" role="region" aria-label="Interactive Strata demo, Markets to Ethena, Charts and Points"></div>
         </div>
         <div class="project-pair">
           <div class="project-demo project-interface strata-interface">
@@ -181,26 +333,45 @@
               </div>
             </section>
           </div>
-          <div class="project-demo swap-demo" data-demo>
-            <img draggable="false" src="./projects/portfolio-strata-swap.webp" alt="Strata form for trading USDe and senior USDe" loading="lazy" width="393" height="446">
-            <div class="swap-values" aria-hidden="true" hidden>
-              <div class="swap-tabs"><span>BUY</span><span>SELL</span></div>
-              <div class="swap-token from-token">
-                <span class="swap-buy">USDe <i>$</i></span>
-                <span class="swap-sell">srUSDe <i class="senior-token">$</i></span>
+          <div class="project-demo swap-demo" data-demo role="group" aria-label="Strata form for trading USDe and senior USDe">
+            <div class="swap-values">
+              <div class="swap-tabs">
+                <button type="button" aria-pressed="true">BUY</button>
+                <button type="button" aria-pressed="false">SELL</button>
               </div>
-              <div class="swap-token to-token">
-                <span class="swap-buy">srUSDe <i class="senior-token">$</i></span>
-                <span class="swap-sell">USDe <i>$</i></span>
+              <div class="swap-settings"></div>
+              <div class="swap-row">
+                <div class="swap-asset">
+                  <div class="swap-balance"><span>Balance:</span> 500 <b>MAX</b></div>
+                  <div class="swap-token">
+                    <span class="swap-buy">USDe <i></i></span>
+                    <span class="swap-sell">srUSDe <i class="senior-token"></i></span>
+                  </div>
+                </div>
+                <div class="swap-quote">
+                  <span class="swap-usd">$0.00</span>
+                  <span class="swap-amount from-amount">0</span>
+                </div>
               </div>
+              <div class="swap-row">
+                <div class="swap-asset">
+                  <div class="swap-balance"><span>Balance:</span> 500</div>
+                  <div class="swap-token">
+                    <span class="swap-buy">srUSDe <i class="senior-token"></i></span>
+                    <span class="swap-sell">USDe <i></i></span>
+                  </div>
+                </div>
+                <div class="swap-quote">
+                  <span class="swap-usd">$0.00</span>
+                  <span class="swap-amount to-amount">0</span>
+                </div>
+              </div>
+              <div class="swap-wallet">CONNECT WALLET <svg viewBox="0 0 16 16"><path d="M2 8h12M8 2v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
               <div class="swap-rate">
                 <span class="swap-buy">1 USDe → 1.006 srUSDe</span>
                 <span class="swap-sell">1 srUSDe → 0.994 USDe</span>
+                <svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
               </div>
-              <span class="swap-usd from-usd"></span>
-              <span class="swap-usd to-usd"></span>
-              <span class="swap-amount from-amount"></span>
-              <span class="swap-amount to-amount"></span>
             </div>
             <button type="button" class="swap-reverse" aria-label="Switch to selling senior USDe" hidden>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 12V4m0 0L3 6.5M5.5 4 8 6.5m2.5-2.5v8m0 0 2.5-2.5M10.5 12 8 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -212,10 +383,307 @@
       <article class="project" id="sparkling">
         <header class="project-header">
           <h2>Sparkling</h2>
-          <ul class="tags" aria-label="Disciplines"><li>Mobile</li><li>Web</li></ul>
+          <ul class="tags" aria-label="Disciplines">
+            <li><svg aria-hidden="true"><use href="#tag-mobile"/></svg>Mobile</li>
+            <li><svg aria-hidden="true"><use href="#tag-web"/></svg>Web</li>
+          </ul>
         </header>
-        <div class="project-cover">
-          <img draggable="false" src="./projects/portfolio-sparkling.webp" alt="Sparkling website with the headline Trade anything. Right from Telegram." loading="lazy" width="793" height="446">
+        <div class="screen-stage sp-landing" role="img" aria-label="Sparkling website, from the Telegram trading agent to the partners and footer">
+          <div class="sp-page" aria-hidden="true">
+            <img src="./projects/sp-page-1.webp" width="1201" height="841" style="--start:0" loading="lazy" alt="">
+            <div class="sl-section sl-advantages">
+              <small>Advantages</small><span class="sl-explore">Explore ↗</span>
+              <strong>Built for the next generation of trading.</strong>
+              <p>Trade, automate, and manage assets<br>in one seamless Telegram experience.</p>
+              <div class="sl-features">
+                <div class="sl-art">
+                  <div class="sl-handset sp-pair">
+                    <div class="sp-display">
+                      <div class="sl-login">
+                        <span>Connect Wallet</span><i data-icon="spark"></i>
+                        <strong>Sign In with Email</strong>
+                        <p>We’ll send a one-time code to your email address.</p>
+                        <div>you@example.com</div><b>Send Code</b>
+                      </div>
+                      <div class="sp-status"><span>8:00</span><i data-icon="status"></i></div>
+                    </div>
+                    <div class="sp-bezel"></div>
+                  </div>
+                </div>
+                <div class="sl-list">
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><mask fill="currentColor"><path d="M1.7786 12.0143C8.72566 8.99803 13.357 7.00934 15.6727 6.04858C22.2921 3.3051 23.6658 2.82861 24.5631 2.81266C24.7604 2.80932 25.1997 2.85793 25.4863 3.08912C25.7246 3.28394 25.7917 3.54742 25.8252 3.73222C25.855 3.91703 25.896 4.33822 25.8625 4.66701C25.5051 8.42246 23.9526 17.5358 23.1633 21.7421C22.832 23.5219 22.173 24.1186 21.5363 24.1769C20.1514 24.3038 19.1015 23.2655 17.7612 22.39C15.6652 21.0196 14.4813 20.1668 12.4449 18.8298C10.092 17.2845 11.6183 16.4351 12.9586 15.0472C13.3086 14.6839 19.4067 9.15649 19.5221 8.65514C19.537 8.59243 19.552 8.35864 19.4105 8.23543C19.2728 8.11186 19.0679 8.15416 18.919 8.18756C18.7068 8.23506 15.3598 10.4423 8.86697 14.809C7.91761 15.4599 7.05763 15.7772 6.28325 15.7605C5.43441 15.7423 3.79641 15.281 2.579 14.8869C1.08982 14.4034 -0.0978681 14.1477 0.00637497 13.3265C0.0584965 12.899 0.650543 12.4614 1.7786 12.0143Z"/></mask><path d="M1.7786 12.0143C8.72566 8.99803 13.357 7.00934 15.6727 6.04858C22.2921 3.3051 23.6658 2.82861 24.5631 2.81266C24.7604 2.80932 25.1997 2.85793 25.4863 3.08912C25.7246 3.28394 25.7917 3.54742 25.8252 3.73222C25.855 3.91703 25.896 4.33822 25.8625 4.66701C25.5051 8.42246 23.9526 17.5358 23.1633 21.7421C22.832 23.5219 22.173 24.1186 21.5363 24.1769C20.1514 24.3038 19.1015 23.2655 17.7612 22.39C15.6652 21.0196 14.4813 20.1668 12.4449 18.8298C10.092 17.2845 11.6183 16.4351 12.9586 15.0472C13.3086 14.6839 19.4067 9.15649 19.5221 8.65514C19.537 8.59243 19.552 8.35864 19.4105 8.23543C19.2728 8.11186 19.0679 8.15416 18.919 8.18756C18.7068 8.23506 15.3598 10.4423 8.86697 14.809C7.91761 15.4599 7.05763 15.7772 6.28325 15.7605C5.43441 15.7423 3.79641 15.281 2.579 14.8869C1.08982 14.4034 -0.0978681 14.1477 0.00637497 13.3265C0.0584965 12.899 0.650543 12.4614 1.7786 12.0143Z" stroke-width="3" stroke="currentColor" mask="url(#stroke0_0_116)"/></g></svg>Live in Telegram</b><p>No app store, no dashboard. Your trading desk is the same chat you already open every morning.</p></div>
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M23.625 13.5C23.625 19.0919 19.0919 23.625 13.5 23.625C7.90812 23.625 3.375 19.0919 3.375 13.5C3.375 7.90812 7.90812 3.375 13.5 3.375C19.0919 3.375 23.625 7.90812 23.625 13.5ZM16.875 11.25C16.875 12.3792 16.3204 13.3789 15.4688 13.9916V17.1562C15.4688 18.2436 14.5873 19.125 13.5 19.125C12.4127 19.125 11.5312 18.2436 11.5312 17.1562V13.9916C10.6796 13.3789 10.125 12.3792 10.125 11.25C10.125 9.38604 11.636 7.875 13.5 7.875C15.364 7.875 16.875 9.38604 16.875 11.25Z" stroke-width="1.5" stroke="currentColor"/></g></svg>No seed phrases</b><p>Email OTP today, passkeys tomorrow. Recovery is built in — not your problem to memorise.</p></div>
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M18 3.375L22.5 7.875L18 12.375M9 14.625L4.5 19.125L9 23.625M21.375 7.875L4.5 7.875M22.5 19.125H5.625" stroke-width="1.75" stroke-linecap="square" stroke="currentColor"/></g></svg>Swap across chains</b></div>
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M3.375 5.625V21.375H23.625M7.875 16.875L12.375 12.375L14.625 14.625L20.8125 8.4375M16.875 7.875H21.375V12.375" stroke-width="1.5" stroke-linecap="square" stroke="currentColor"/></g></svg>Perps &amp; prediction</b></div>
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13.5 4.5H5.625V14.625H21.375V4.5H13.5ZM13.5 4.5V2.25M4.5 19.125L6.1875 17.4375M22.5 19.125L20.8125 17.4375M10.125 9V10.125M16.875 9V10.125M6.75 14.625V16.875C6.75 20.6029 9.77208 23.625 13.5 23.625C17.2279 23.625 20.25 20.6029 20.25 16.875V14.625" stroke-width="1.5" stroke-linecap="square" stroke="currentColor"/></g></svg>Plain-English commands</b></div>
+                  <div><b><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M10.125 13.5L12.375 15.75L16.875 11.25M13.5 2.8125L4.5 6.75V14.625C4.5 19.5956 8.52944 23.625 13.5 23.625C18.4706 23.625 22.5 19.5956 22.5 14.625V6.75L13.5 2.8125Z" stroke-width="1.5" stroke-linecap="square" stroke="currentColor"/></g></svg>You sign every trade</b></div>
+                </div>
+              </div>
+              <i class="sp-contact sl-tap"></i>
+            </div>
+            <div class="sl-section sl-steps">
+              <small>From zero to first trade</small><span class="sl-explore">Explore ↗</span>
+              <strong>Under two minutes.</strong>
+              <p>No app to install, nothing to download.<br>Six taps from "what is this?" to your first signed swap.</p>
+              <div class="sl-supported">Supported <span>USDC</span><span>USDT</span><span>BTC</span></div>
+              <div class="sl-track">
+                <div class="sl-step"><b>01</b><div data-dots="land"></div><strong>Land</strong><span>Open app in Telegram.</span></div>
+                <div class="sl-step"><b>02</b><div data-dots="onboard"></div><strong>Onboard</strong><span>Email OTP. Wallet exists in 30s.</span></div>
+                <div class="sl-step"><b>03</b><div data-dots="deposit"></div><strong>Deposit</strong><span>TON Connect, WalletConnect, or QR.</span></div>
+                <div class="sl-step"><b>04</b><div data-dots="ask"></div><strong>Ask</strong><span>"Swap 100 USDC to NEAR."</span></div>
+                <div class="sl-step"><b>05</b><div data-dots="confirm"></div><strong>Confirm</strong><span>Quote shown. One tap. Signed.</span></div>
+                <div class="sl-step"><b>06</b><div data-dots="done"></div><strong>Done</strong><span>Balance updated. Open app.</span></div>
+              </div>
+              <i class="sp-contact sl-swipe"></i>
+            </div>
+            <div class="sl-section sl-agents">
+              <small>Agents</small><span class="sl-explore">Explore ↗</span>
+              <strong>Make agents trade for you.</strong>
+              <p>Define a strategy, set guardrails, and let agents monitor markets,<br>propose trades, and execute automatically.</p>
+              <div class="sl-grid">
+                <div><b><i>●</i>Sniper</b><span>New listing alerts &amp; momentum entries</span></div>
+                <div><b><i>■</i>DCA</b><span>Buy on a recurring schedule</span></div>
+                <div><b><i>◆</i>ARB</b><span>Track price gaps across exchanges</span></div>
+                <div><b><i>★</i>Whale Watcher</b><span>Follow large wallet transfers</span></div>
+              </div>
+            </div>
+            <div class="sl-section sl-partners">
+              <small>Partnerships</small>
+              <strong>Built with the best in the space.</strong>
+              <p>Sparkling routes liquidity, settlement, and identity through a small set<br>of deeply integrated partners.</p>
+              <div class="sl-grid">
+                <div><i><svg viewBox="0 0 38.1055 38.0196" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.2182 31.8891V13.9641H9.71484V7.52637H28.4032V13.9641H23.8302V31.8891H14.2182Z" fill="black"/><path d="M0 38.0196V0H9.70475V3.47753H4.23184V34.5421H9.70475V38.0196H0Z" fill="black" fill-opacity="0.25"/><path d="M38.1055 38.0196V0H28.4007V3.47753H33.8736V34.5421H28.4007V38.0196H38.1055Z" fill="black" fill-opacity="0.25"/></g></svg></i><div><small>Settlement layer</small><b>TetraChain</b><p>High-throughput settlement for swap execution and perps clearing — sub-second finality, MEV-protected order flow.</p></div></div>
+                <div><i><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g><rect width="64" height="64" rx="12" fill="#0098EA"/><path d="M43.3648 16C46.8062 16.0001 49.0443 19.2339 47.5052 21.9824L33.3548 47.2521C33.0982 47.7102 32.5735 48 31.9999 48C31.4265 47.9999 30.9026 47.7101 30.6461 47.2521L16.4946 21.9824C14.9555 19.2339 17.1946 16 20.6361 16H43.3648ZM20.6361 18.7037C19.446 18.7037 18.672 19.8222 19.2043 20.7727L30.4859 40.9193V18.7037H20.6361ZM33.515 40.9193L44.7966 20.7727C45.3288 19.8223 44.5548 18.7038 43.3648 18.7037H33.515V40.9193Z" fill="white"/></g></svg></i><div><small>Distribution &amp; rails</small><b>TON</b><p>Native Telegram surface — wallet, payments, and identity inside the messenger billions already use every day.</p></div></div>
+              </div>
+            </div>
+            <img src="./projects/sp-page-6.webp" width="1201" height="354" style="--start:3742" loading="lazy" alt="">
+          </div>
+          <i class="sp-contact sp-page-touch" aria-hidden="true"></i>
+        </div>
+        <div class="project-pair sp-pair">
+          <div class="sp-steps" role="img" aria-label="Under two minutes. Open Sparkling in Telegram, then create a wallet by email.">
+            <div class="sp-instructions" aria-hidden="true">
+              <small>From zero to first trade</small>
+              <strong>Under&nbsp;two minutes.</strong>
+              <p>No app to install, nothing to download.<br>Six taps from "what is this?" to your first signed swap.</p>
+              <div class="sp-track">
+                <div class="sp-step">
+                  <b>01</b><div class="sp-pattern" data-dots="land"></div>
+                  <strong>Land</strong><span>Open app in Telegram.</span>
+                </div>
+                <div class="sp-step">
+                  <b>02</b><div class="sp-pattern" data-dots="onboard"></div>
+                  <strong>Onboard</strong><span>Email OTP. Wallet exists in 30s.</span>
+                </div>
+                <div class="sp-step">
+                  <b>03</b><div class="sp-pattern" data-dots="deposit"></div>
+                  <strong>Deposit</strong><span>TON Connect, WalletConnect, or QR.</span>
+                </div>
+              </div>
+              <i class="sp-contact sp-card-touch"></i>
+            </div>
+          </div>
+          <div class="sp-phone" role="img" aria-label="Sparkling demo. An AI alert opens a historical BTC long setup, the trader checks the parameters and opens a simulated position.">
+            <div class="sp-viewport" aria-hidden="true">
+              <div class="sp-device">
+                <div class="sp-display">
+                  <div class="sp-scene">
+                    <div class="sp-head">
+                      <div class="sp-round" data-icon="search"></div>
+                      <div class="sp-logo"><i data-icon="spark"></i><span>sparkling</span></div>
+                      <div class="sp-round" data-icon="settings"></div>
+                    </div>
+                    <div class="sp-home">
+                      <div class="sp-balance">
+                        <span>0x7Fcf…1B89 <i data-icon="copy"></i></span>
+                        <strong>$4,450<em>.62</em></strong>
+                        <small>+2.94% (+$127.12)</small>
+                      </div>
+                      <div class="sp-update">
+                        <div>BTC Breakout is now tracking your watchlist.<small>View strategy ↗</small></div>
+                      </div>
+                      <div class="sp-pager"></div>
+                      <div class="sp-section-name">Predictions <i data-icon="right"></i></div>
+                      <div class="sp-prediction">
+                        <span>Crypto</span><i data-icon="star"></i>
+                        <div class="sp-question"><i data-icon="btc"></i><b>Will Bitcoin trade above $70,000 by Friday?</b></div>
+                        <div class="sp-odds"><b>55%</b><b>45%</b></div>
+                        <div class="sp-bets"><span>Yes <b>$0.55</b></span><span>No <b>$0.45</b></span></div>
+                        <small>Closes 8 Mar, 23:59 UTC <b>Vol. $3.5M</b></small>
+                      </div>
+                      <div class="sp-section-name">Perpetuals <i data-icon="right"></i></div>
+                    </div>
+                    <div class="sp-signals">
+                      <div class="sp-tabs"><span>Signals</span><span>Marketplace</span><span>Positions</span></div>
+                      <div class="sp-chips"><span>All</span><span>Active</span><span>Outdated</span></div>
+                      <div class="sp-empty">
+                        <div class="sp-hourglass"></div>
+                        <strong>No signals yet</strong>
+                        <p>Your subscribed strategies haven’t generated any signals yet. New signals will appear here when they become available.</p>
+                        <small>Next strategy check in <b>less than a minute</b></small>
+                      </div>
+                    </div>
+                    <div class="sp-notice">
+                      <div class="sp-wave"></div>
+                      <i data-icon="bell"></i>
+                      <strong>New BTC signal – expires in 2h</strong>
+                      <p>BTC Breakout spotted a long setup after Bitcoin reclaimed $66,500.</p>
+                      <span>Open Signal</span>
+                    </div>
+                    <div class="sp-detail">
+                      <div class="sp-back"><i class="sp-round" data-icon="back"></i></div>
+                      <div class="sp-pair-name">
+                        <i data-icon="btc"></i>
+                        <div><small>6 Mar 2024, 08:00 UTC</small><strong>BTC/USDT</strong></div>
+                        <span>Long</span>
+                      </div>
+                      <div class="sp-analysis">
+                        <i data-icon="spark"></i>
+                        <div class="sp-thinking"><b></b><b></b><b></b></div>
+                        <p>BTC held $65,500 and closed back above $66,500. That puts a long in play. With a stop at $65,440, the $69,400 target offers a 2:1 reward-to-risk ratio.</p>
+                      </div>
+                      <div class="sp-stats">
+                        <div><b class="sp-timer">01:59:56</b><span>Expires in</span></div>
+                        <div><b>2.00 : 1</b><span>Reward / risk</span></div>
+                        <div><b>Medium</b><span>Risk</span></div>
+                      </div>
+                      <div class="sp-parameters">
+                        <div><span>3 parameters</span><i data-icon="down"></i></div>
+                        <div><em>1</em><span>Open BTC/USDT long · 3× isolated</span></div>
+                        <div><em>2</em><span>Take profit at <b>$69,400</b></span><b>+3.96%</b></div>
+                        <div><em>3</em><span>Stop loss at <b>$65,440</b></span><b>−1.98%</b></div>
+                      </div>
+                      <div class="sp-order">
+                        <div class="sp-size">
+                          <div><span>Size</span><b>25%</b><b>50%</b><b>MAX</b></div>
+                          <div><strong class="sp-amount">0</strong><span><i data-icon="usdt"></i> USDT <i data-icon="down"></i></span></div>
+                          <div><small class="sp-btc-size">0 BTC</small><small>Available: <b>13,351.86</b></small></div>
+                        </div>
+                        <div class="sp-slider"><div class="sp-rail"><i></i></div><span><b class="sp-percent">0</b> %</span></div>
+                      </div>
+                      <div class="sp-open"><span>Open Position</span></div>
+                    </div>
+                    <div class="sp-dock">
+                      <div data-icon="home"><span>Home</span></div>
+                      <div data-icon="chat"><span>Chat</span></div>
+                      <div data-icon="swap"></div>
+                      <div data-icon="wallet"><span>Portfolio</span></div>
+                      <div data-icon="bot"><span>AI</span></div>
+                    </div>
+                  </div>
+                  <div class="sp-success">
+                    <div class="sp-order-wave"></div>
+                    <div class="sp-sheet-name"><i class="sp-round" data-icon="close"></i><b>Trade confirmation</b></div>
+                    <div class="sp-logo"><i data-icon="spark"></i><span>sparkling</span></div>
+                    <div class="sp-confirmed"><i data-icon="check"></i><strong>Long position opened</strong></div>
+                    <div class="sp-receipt">
+                      <div><span>Position</span><b>BTC/USDT · Long 3×</b></div>
+                      <div><span>Size</span><b>0.100 BTC</b></div>
+                      <div><span>Entry price</span><b>$66,759.30</b></div>
+                      <div><span>Position value</span><b>6,675.93 USDT</b></div>
+                      <div><span>Isolated margin</span><b>2,225.31 USDT</b></div>
+                      <div><span>Take profit</span><b>$69,400.00</b></div>
+                      <div><span>Stop loss</span><b>$65,440.00</b></div>
+                    </div>
+                    <div class="sp-actions">
+                      <small><i data-icon="chat"></i>We’ll alert you if either order triggers.</small>
+                      <span>View position</span><span>Go to portfolio</span>
+                    </div>
+                  </div>
+                  <div class="sp-status"><span>8:00</span><i data-icon="status"></i></div>
+                  <div class="sp-indicator"></div>
+                </div>
+                <div class="sp-bezel"></div>
+                <i class="sp-contact sp-touch"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sp-pair sp-phone sp-wallet" role="img" aria-label="Sparkling portfolio demo. Filter holdings by Ethereum, open ETH, follow the simulated price chart and review market details and activity.">
+          <div class="sp-viewport" aria-hidden="true">
+            <div class="sp-device">
+              <div class="sp-display">
+                <div class="sw-main"></div>
+                <div class="sw-account">
+                  <div class="sp-head">
+                    <div class="sp-round" data-icon="search"></div>
+                    <div class="sp-logo"><i data-icon="spark"></i><span>sparkling</span></div>
+                    <div class="sp-round" data-icon="invite"></div>
+                  </div>
+                  <div class="sw-body">
+                    <div class="sw-card">
+                      <div class="sp-balance">
+                        <span>0x7Fcf…1B89 <i data-icon="copy"></i></span>
+                        <strong>$12,594<em>.50</em></strong>
+                        <small>+2.94% (+$359.71)</small>
+                      </div>
+                      <div class="sw-apply"><i data-icon="card"></i><b>Virtual Debit Card</b><span>Apply now <i data-icon="right"></i></span></div>
+                    </div>
+                    <div class="sw-buttons"></div>
+                    <strong>Account</strong>
+                    <div class="sw-accounts"></div>
+                  </div>
+                </div>
+                <div class="sw-assets">
+                  <div class="sp-head"><i class="sp-round" data-icon="back"></i><b>Holdings</b><i class="sp-round" data-icon="plus"></i></div>
+                  <div class="sw-body">
+                    <div class="sw-total">Holdings value
+                      <strong><span class="sw-all">$11,890.28</span><span class="sw-eth">$4,338.10</span></strong>
+                      <small><span class="sw-all">+$273.01 (+2.35%)</span><span class="sw-eth">+$123.89 (+2.94%)</span></small>
+                    </div>
+                    <div class="sw-filters">
+                      <div class="sw-all"><i class="sw-token trx"></i><i class="sw-token eth"></i>All networks <i data-icon="down"></i></div>
+                      <div class="sw-eth"><i class="sw-token eth"></i>Ethereum <i data-icon="down"></i></div>
+                      <div>Balance <i data-icon="down"></i></div>
+                    </div>
+                    <div class="sw-coins"></div>
+                  </div>
+                </div>
+                <div class="sw-shade"></div>
+                <div class="sw-network">
+                  <div class="sp-head"><i class="sp-round" data-icon="close"></i><b>Select network</b></div>
+                  <div class="sw-search"><i data-icon="search"></i>Search</div>
+                  <div class="sw-option"><i data-icon="list"></i>All networks<i class="sw-all" data-icon="check"></i></div>
+                  <div class="sw-option"><i class="sw-token eth"></i>Ethereum<i class="sw-eth" data-icon="check"></i></div>
+                  <div class="sw-option"><i class="sw-token trx"></i>Tron</div>
+                </div>
+                <div class="sw-detail">
+                  <div class="sp-head"><i class="sp-round" data-icon="back"></i></div>
+                  <div class="sw-scroll">
+                    <div class="sw-content">
+                      <div class="sw-ticker"><i class="sw-token eth"></i><div>ETH<small>Ethereum</small></div><div><span class="sw-price">$1,807.54</span><small class="sw-change">+2.94% ($51.62)</small></div></div>
+                      <div class="sw-chart">
+                        <svg viewBox="0 0 362 180">
+                          <defs><linearGradient id="sw-green" x2="0" y2="1"><stop stop-color="#00ed86" stop-opacity=".22"/><stop offset="1" stop-color="#00ed86" stop-opacity="0"/></linearGradient></defs>
+                          <path d="M0 22H295M0 67H295M0 112H295M0 157H295" stroke="#262626"/>
+                          <g fill="#686868" font-size="12" text-anchor="end"><text x="355" y="26">1,840</text><text x="355" y="71">1,810</text><text x="355" y="116">1,780</text><text x="355" y="161">1,750</text></g>
+                          <path class="sw-area" fill="url(#sw-green)"/>
+                          <path class="sw-path" stroke="#00f894" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+                          <g class="sw-quote" fill="#00ef8e">
+                            <path d="M0 0H280" stroke="#00ef8e" stroke-dasharray="3 3"/>
+                            <circle cx="262" r="4"/><circle cx="262" r="2" fill="white"/>
+                            <rect x="280" y="-12" width="74" height="24" rx="12"/><text x="317" y="4" fill="black" font-size="12" text-anchor="middle"></text>
+                          </g>
+                        </svg>
+                      </div>
+                      <div class="sw-times"><span>08:00</span><span>14:00</span><span>20:00</span><span>02:00</span><span>08:00</span></div>
+                      <div class="sw-period"><span>1H</span><b>1D</b><span>1W</span><span>1M</span><span>1Y</span></div>
+                      <div class="sw-total">Balance<strong>2.4000 ETH</strong><small class="sw-gain">+2.94% ($123.89)</small></div>
+                      <div class="sw-buttons"></div>
+                      <strong>Market details</strong>
+                      <div class="sw-metrics"></div>
+                      <strong>Ethereum activity</strong>
+                      <div class="sw-activity"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sp-status"><span>8:00</span><i data-icon="status"></i></div>
+                <div class="sp-indicator"></div>
+              </div>
+              <div class="sp-bezel"></div>
+              <i class="sp-contact sw-touch"></i>
+            </div>
+          </div>
         </div>
       </article>
     </div>
