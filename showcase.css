@@ -263,8 +263,7 @@ html.orbit-active, html.orbit-active * { cursor: none !important; }
 .screen-stage { --screen-inset: 4.035%; padding: var(--screen-inset) var(--screen-inset) 0; }
 .screen-image { width: 100%; height: auto; }
 .project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.project-pair img { width: 100%; height: auto; background: var(--panel); }
-.project-pair video { width: 100%; aspect-ratio: 1; background: #0d0a0e; }
+.project-pair img, .project-pair canvas { width: 100%; height: auto; background: var(--panel); }
 .project-cover img { width: 100%; height: 100%; object-fit: cover; }
 @font-face {
   font-family: 'Overused Grotesk';

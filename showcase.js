@@ -709,36 +709,7 @@ function setupOrbitCursor() {
   reducedMotion.addEventListener('change', refresh);
 }
 
-function startStrataVideos() {
-  const videos = document.querySelectorAll('#strata video');
-  if (!videos.length) return;
-
-  const observer = new IntersectionObserver(entries => {
-    for (const { target: video, isIntersecting } of entries) {
-      if (!isIntersecting) video.pause();
-      else if (!video.controls) {
-        video.play().catch(error => {
-          if (error.name === 'NotAllowedError') video.controls = true;
-        });
-      }
-    }
-  });
-
-  function updatePlayback() {
-    observer.disconnect();
-    for (const video of videos) {
-      video.pause();
-      video.controls = reducedMotion.matches;
-      if (!document.hidden) observer.observe(video);
-    }
-  }
-  reducedMotion.addEventListener('change', updatePlayback);
-  document.addEventListener('visibilitychange', updatePlayback);
-  updatePlayback();
-}
-
 setupOrbitCursor();
-startStrataVideos();
 startStrataPair();
 startWorkEdges();
 startSmoothScroll();
