@@ -19,6 +19,7 @@
     source = tile;
     savedScroll = scrollY;
     const image = tile.querySelector('.screen-image');
+    const panel = image ? null : getComputedStyle(tile).backgroundColor;
     const start = (image || tile).getBoundingClientRect();
     ratio = start.width / start.height;
     // The gallery crops the bottom of the screenshot before it opens.
@@ -49,9 +50,9 @@
     const split = blurMs / (blurMs + expandMs);
     const timing = {duration: reduced.matches ? 0 : blurMs + expandMs, fill: 'both'};
     motion = preview.animate([
-      initial,
-      {...initial, offset: split, easing: 'cubic-bezier(.42,0,.18,1)'},
-      {transform: 'none', ...(image && {clipPath: 'inset(0)'})}
+      {...initial, backgroundColor: panel || 'transparent', easing: 'ease-in-out'},
+      {...initial, backgroundColor: 'transparent', offset: split, easing: 'cubic-bezier(.42,0,.18,1)'},
+      {transform: 'none', backgroundColor: 'transparent', ...(image && {clipPath: 'inset(0)'})}
     ], timing);
     fade = shade.animate([
       {opacity: 0, easing: 'ease-in-out'},
