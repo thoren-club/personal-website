@@ -1,6 +1,8 @@
-﻿(() => {
+(() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const blurMs = 160;
+  const expandMs = 560;
   const shade = document.createElement('div');
   shade.className = 'viewer-shade';
   let source, preview, slot, ratio, savedScroll, motion, fade, closing;
@@ -8,7 +10,7 @@
 
   function fit() {
     if (!source) return;
-    const width = Math.min(innerWidth - 24, (innerHeight - 48) * ratio);
+    const width = Math.min(root.clientWidth - 24, (innerHeight - 48) * ratio);
     preview.style.setProperty('--preview-width', width + 'px');
     preview.style.setProperty('--preview-height', width / ratio + 'px');
   }
@@ -19,6 +21,8 @@
     const image = tile.querySelector('.screen-image');
     const start = (image || tile).getBoundingClientRect();
     ratio = start.width / start.height;
+    // The gallery crops the bottom of the screenshot before it opens.
+    const crop = image ? Math.max(0, start.bottom - tile.getBoundingClientRect().bottom) / start.height : 0;
     if (image) {
       preview = image.cloneNode();
       document.body.append(preview);
@@ -34,15 +38,26 @@
     preview.classList.add('expanded');
     source.setAttribute('aria-expanded', 'true');
     fit();
-    const dx = start.left + start.width / 2 - innerWidth / 2;
-    const dy = start.top + start.height / 2 - innerHeight / 2;
-    const scale = start.width / preview.getBoundingClientRect().width;
-    const timing = {duration: reduced.matches ? 0 : 520, easing: 'cubic-bezier(.22,.75,.18,1)', fill: 'both'};
+    const end = preview.getBoundingClientRect();
+    const dx = start.left + start.width / 2 - end.left - end.width / 2;
+    const dy = start.top + start.height / 2 - end.top - end.height / 2;
+    const initial = {
+      transform: `translate(${dx}px, ${dy}px) scale(${start.width / end.width}, ${start.height / end.height})`,
+      ...(image && {clipPath: `inset(0 0 ${100 * crop}% 0)`})
+    };
+    // Share a timeline so closing midway also reverses the two phases in order.
+    const split = blurMs / (blurMs + expandMs);
+    const timing = {duration: reduced.matches ? 0 : blurMs + expandMs, fill: 'both'};
     motion = preview.animate([
-      {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')'},
-      {transform: 'none'}
+      initial,
+      {...initial, offset: split, easing: 'cubic-bezier(.42,0,.18,1)'},
+      {transform: 'none', ...(image && {clipPath: 'inset(0)'})}
     ], timing);
-    fade = shade.animate([{opacity:0},{opacity:1}], timing);
+    fade = shade.animate([
+      {opacity: 0, easing: 'ease-in-out'},
+      {opacity: 1, offset: split},
+      {opacity: 1}
+    ], timing);
     notify();
   }
   function finish() {

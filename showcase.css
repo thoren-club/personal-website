@@ -855,6 +855,7 @@ html.orbit-active, html.orbit-active * { cursor: none !important; }
 
 
 .project .zoomable, .viewer-shade, html.viewing .expanded { cursor: pointer; pointer-events: auto; }
+html { scrollbar-gutter: stable; }
 html.viewing { overflow: hidden; }
 .screen-gallery[aria-expanded=true] .screen-image { visibility: hidden; }
 .viewer-shade {
