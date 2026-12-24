@@ -1,125 +1,99 @@
-(() => {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'viewer';
-  dialog.setAttribute('aria-label', 'Project preview');
-  dialog.innerHTML = `
-    <div class="viewer-stage"></div>
-    <div class="viewer-tools">
-      <button aria-label="Zoom out">−</button>
-      <button aria-label="Fit to window">100%</button>
-      <button aria-label="Zoom in">+</button>
-      <button aria-label="Close preview" autofocus>×</button>
-    </div>`;
-  document.body.append(dialog);
-  const stage = dialog.firstElementChild;
-  const [minus, reset, plus, close] = dialog.querySelectorAll('button');
-  const pointers = new Map();
-  let item, slot, savedScroll, ratio, scale, x, y, width, height, dragged;
-  const clamp = (n, limit) => Math.max(-limit, Math.min(n, limit));
-  function paint() {
-    x = clamp(x, Math.max(0, (width * scale - dialog.clientWidth) / 2));
-    y = clamp(y, Math.max(0, (height * scale - dialog.clientHeight) / 2));
-    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
-    stage.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
-    reset.textContent = Math.round(scale * 100) + '%';
-    minus.disabled = scale <= 1;
-    plus.disabled = scale >= 5;
-  }
+﻿(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const shade = document.createElement('div');
+  shade.className = 'viewer-shade';
+  let source, preview, slot, ratio, savedScroll, motion, fade, closing;
+  const notify = () => document.dispatchEvent(new Event('viewerchange'));
+
   function fit() {
-    if (!dialog.open) return;
-    width = Math.min(dialog.clientWidth - 16, (dialog.clientHeight - 92) * ratio);
-    height = width / ratio;
-    stage.style.width = width + 'px';
-    stage.style.height = height + 'px';
-    scale = 1;
-    x = y = 0;
-    paint();
+    if (!source) return;
+    const width = Math.min(innerWidth - 24, (innerHeight - 48) * ratio);
+    preview.style.setProperty('--preview-width', width + 'px');
+    preview.style.setProperty('--preview-height', width / ratio + 'px');
   }
-  function zoom(value, cx = dialog.clientWidth/2, cy = dialog.clientHeight/2) {
-    const next = Math.max(1, Math.min(5, value));
-    x += (cx - dialog.clientWidth/2 - x) * (1 - next/scale);
-    y += (cy - dialog.clientHeight/2 - y) * (1 - next/scale);
-    scale = next;
-    paint();
-  }
-  function open(source) {
-    if (item) return;
-    savedScroll = window.scrollY;
-    item = source;
-    const rect = item.getBoundingClientRect();
-    ratio = rect.width / rect.height;
-    slot = document.createElement('div');
-    slot.style.aspectRatio = String(ratio);
-    item.replaceWith(slot);
-    stage.className = 'viewer-stage' + (item.matches('.sp-phone') ? ' sp-pair' : '');
-    if (item.matches('[data-gallery]')) {
-      const image = item.querySelector('img').cloneNode();
-      ratio = image.width / image.height;
-      stage.append(image);
+
+  function open(tile) {
+    source = tile;
+    savedScroll = scrollY;
+    const image = tile.querySelector('.screen-image');
+    const start = (image || tile).getBoundingClientRect();
+    ratio = start.width / start.height;
+    if (image) {
+      preview = image.cloneNode();
+      document.body.append(preview);
     } else {
-      stage.append(item);
+      // Keep the original DOM and animation clocks alive throughout the transition.
+      slot = document.createElement('div');
+      slot.style.aspectRatio = String(ratio);
+      tile.before(slot);
+      preview = tile;
     }
-    dialog.showModal();
+    document.body.append(shade);
+    root.classList.add('viewing');
+    preview.classList.add('expanded');
+    source.setAttribute('aria-expanded', 'true');
     fit();
-    document.dispatchEvent(new Event('viewerchange'));
+    const dx = start.left + start.width / 2 - innerWidth / 2;
+    const dy = start.top + start.height / 2 - innerHeight / 2;
+    const scale = start.width / preview.getBoundingClientRect().width;
+    const timing = {duration: reduced.matches ? 0 : 520, easing: 'cubic-bezier(.22,.75,.18,1)', fill: 'both'};
+    motion = preview.animate([
+      {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')'},
+      {transform: 'none'}
+    ], timing);
+    fade = shade.animate([{opacity:0},{opacity:1}], timing);
+    notify();
   }
-  dialog.onclose = () => {
-    slot.replaceWith(item);
-    stage.replaceChildren();
-    pointers.clear();
-    item.focus({preventScroll:true});
-    window.scrollTo(0, savedScroll);
-    item = null;
-    document.dispatchEvent(new Event('viewerchange'));
-  };
-  window.addEventListener('resize', fit);
-  minus.onclick = () => zoom(scale / 1.5);
-  plus.onclick = () => zoom(scale * 1.5);
-  reset.onclick = fit;
-  close.onclick = () => dialog.close();
-  dialog.onwheel = e => {
-    e.preventDefault();
-    zoom(scale * Math.exp(-e.deltaY * .002), e.clientX, e.clientY);
-  };
-  function distance() {
-    const [a,b] = pointers.values();
-    return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+  function finish() {
+    motion.cancel();
+    fade.cancel();
+    shade.remove();
+    preview.classList.remove('expanded');
+    preview.style.removeProperty('--preview-width');
+    preview.style.removeProperty('--preview-height');
+    if (slot) slot.remove();
+    else preview.remove();
+    root.classList.remove('viewing');
+    source.setAttribute('aria-expanded', 'false');
+    source.focus({preventScroll:true});
+    scrollTo(0, savedScroll);
+    source = preview = slot = null;
+    closing = false;
+    notify();
   }
-  stage.onpointerdown = e => {
-    if (e.button !== 0) return;
-    dragged = pointers.size > 0;
-    stage.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, e);
-  };
-  stage.onpointermove = e => {
-    const prev = pointers.get(e.pointerId);
-    if (!prev) return;
-    const dx = e.clientX-prev.clientX, dy = e.clientY-prev.clientY;
-    if (!dragged && Math.hypot(dx,dy) < 4) return;
-    dragged = true;
-    const before = pointers.size === 2 && distance();
-    pointers.set(e.pointerId, e);
-    if (before) {
-      const [a,b] = pointers.values();
-      zoom(scale * distance()/before, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2);
-    } else {
-      x += dx;
-      y += dy;
-      paint();
+  function close() {
+    if (!source || closing) return;
+    closing = true;
+    if (reduced.matches || !motion.currentTime) return finish();
+    motion.onfinish = finish;
+    for (const animation of [motion, fade]) {
+      animation.updatePlaybackRate(-1.35);
+      animation.play();
     }
-  };
-  stage.onpointercancel = e => pointers.delete(e.pointerId);
-  stage.onpointerup = e => {
-    if (pointers.delete(e.pointerId) && !dragged) zoom(scale > 1 ? 1 : 2, e.clientX, e.clientY);
-  };
-  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('click', e => {
+    if (!source) return;
+    e.preventDefault();
+    e.stopPropagation();
+    close();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (!source) return;
+    if (['Escape','Enter',' ','Tab'].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key !== 'Tab') close();
+    }
+  }, true);
+
   for (const tile of document.querySelectorAll('.project > .screen-gallery, .project-pair > :is(.project-demo,canvas,.sp-phone), .project > :is(.sp-landing,.sp-steps)')) {
     tile.classList.add('zoomable');
     tile.tabIndex = 0;
-    tile.setAttribute('aria-haspopup','dialog');
-    tile.title = 'Enlarge preview';
+    tile.setAttribute('aria-expanded','false');
     tile.addEventListener('click', e => {
-      if (!e.target.closest('button,a,[data-open-token],.st-graph') && !dialog.open) open(tile);
+      if (!e.target.closest('button,a,[data-open-token],.st-graph')) open(tile);
     });
     tile.addEventListener('keydown', e => {
       if (e.target === tile && ['Enter',' '].includes(e.key)) {

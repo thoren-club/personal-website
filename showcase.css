@@ -853,35 +853,27 @@ html.orbit-active, html.orbit-active * { cursor: none !important; }
   .tags li { gap: 3px; padding-inline: 3px; font-size: .625rem; }
 }
 
-.project .zoomable { cursor: zoom-in; pointer-events: auto; }
-html:has(.viewer[open]) { overflow: hidden; }
-.viewer {
-  position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
-  width: 100%; height: 100%; max-width: none; max-height: none;
-  background: #070707f5; color: white; overflow: hidden;
-  touch-action: none; user-select: none; overscroll-behavior: contain;
-}
-.viewer[open] { display: grid; place-items: center; }
-.viewer::backdrop { background: #000; }
-.viewer .viewer-stage { flex: none; pointer-events: auto; will-change: transform; }
-.viewer-stage > * {
-  display: block; width: 100%; height: 100%; margin: 0;
-  pointer-events: none; background-color: var(--panel);
-}
-.viewer-stage * { pointer-events: none !important; }
-.viewer-tools {
-  position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); display: flex;
-  padding: 3px; border-radius: 28px; background: #222; border: 1px solid #444;
-}
-.viewer-tools button {
-  background: transparent; border: 0; color: white; cursor: pointer;
-  height: 42px; min-width: 44px; font-size: 23px; border-radius: 22px;
-}
-.viewer-tools button:nth-child(2) { font-size: 13px; width: 58px; }
-.viewer-tools button:disabled { opacity: .35; cursor: default; }
-.viewer-tools button:enabled:hover { background: #3a3a3a; }
 
-/* Keep the card dimensions while delaying offscreen CSS image requests. */
+.project .zoomable, .viewer-shade, html.viewing .expanded { cursor: pointer; pointer-events: auto; }
+html.viewing { overflow: hidden; }
+.screen-gallery[aria-expanded=true] .screen-image { visibility: hidden; }
+.viewer-shade {
+  position: fixed; inset: 0; z-index: 110; background: rgb(0 0 0 / 54%);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+html.viewing .expanded {
+  position: fixed; inset: 0; margin: auto; z-index: 111;
+  width: var(--preview-width); height: var(--preview-height);
+  max-width: none; outline: none; will-change: transform;
+}
+html.viewing .expanded.st-frame { padding: calc(var(--preview-width) * .04035) calc(var(--preview-width) * .04035) 0; }
+.expanded * { pointer-events: none !important; }
+html.viewing.orbit-active .expanded, html.viewing.orbit-active .viewer-shade { cursor: pointer !important; }
+html.viewing .orbit-dot { visibility: hidden; }
+
+/* Leave CSS timelines mounted while deferring only the artwork. */
 @media (scripting: enabled) {
-  #sparkling.defer-art :is(.sp-landing, .sp-phone, .sp-steps) > * { display: none; }
+  #sparkling.defer-art :is(.sl-art, .sl-steps), #sparkling.defer-art .sl-grid > div::before {
+    background-image: none;
+  }
 }
