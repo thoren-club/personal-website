@@ -693,6 +693,7 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
 const sparklingObserver = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   sparklingObserver.disconnect();
+  entry.target.classList.remove('defer-art');
   const script = document.createElement('script');
   script.src = './sparkling.js';
   document.head.append(script);

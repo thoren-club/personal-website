@@ -727,5 +727,5 @@ const strataObserver = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   strataObserver.disconnect();
   initStrata(entry.target);
-}, {rootMargin:'480px'});
+}, {rootMargin:'150px'});
 strataObserver.observe(document.querySelector('.st-demo'));

@@ -880,3 +880,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-tools button:nth-child(2) { font-size: 13px; width: 58px; }
 .viewer-tools button:disabled { opacity: .35; cursor: default; }
 .viewer-tools button:enabled:hover { background: #3a3a3a; }
+
+/* Keep the card dimensions while delaying offscreen CSS image requests. */
+@media (scripting: enabled) {
+  #sparkling.defer-art :is(.sp-landing, .sp-phone, .sp-steps) > * { display: none; }
+}
