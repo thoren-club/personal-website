@@ -43,8 +43,7 @@ function moveStrataCursor(cursor, x, y, time, clicks, scale = 1) {
   cursor.style.transform = `translate3d(${x}px,${y}px,0) scale(${scale})`;
 }
 
-(() => {
-  const root = document.querySelector('.st-demo');
+function initStrata(root) {
   if (!root) return;
 
   // Figma 1942:70231, 1956:136230, 1942:70329 and 1942:69653.
@@ -723,4 +722,10 @@ function moveStrataCursor(cursor, x, y, time, clicks, scale = 1) {
   },{threshold:[0,.3]}).observe(root);
   document.addEventListener('visibilitychange',play);
   reduced.addEventListener('change',()=>{manual=false;navigate('markets');play();});
-})();
+}
+const strataObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  strataObserver.disconnect();
+  initStrata(entry.target);
+}, {rootMargin:'480px'});
+strataObserver.observe(document.querySelector('.st-demo'));

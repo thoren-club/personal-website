@@ -15,20 +15,22 @@ function animate(canvas, draw, stillTime) {
 
   function play() {
     cancelAnimationFrame(frame);
+    if (!visible || document.hidden || !initialized) return;
     if (reduced.matches) return draw(stillTime);
-    if (!visible || document.hidden) return;
     start = performance.now() - elapsed * 1000;
     frame = requestAnimationFrame(tick);
   }
 
   function resize() {
-    const size = Math.max(740, Math.min(2320, Math.round(canvas.clientWidth * devicePixelRatio * 1.35)));
-    if (canvas.width !== size) canvas.width = canvas.height = size;
+    const size = Math.min(1600, Math.ceil(canvas.clientWidth * Math.min(2, devicePixelRatio)));
+    if (!size || (canvas.width === size && initialized)) return;
+    initialized = true;
+    canvas.width = canvas.height = size;
     ctx.setTransform(size / 1160, 0, 0, size / 1160, 0, 0);
-    draw(reduced.matches ? stillTime : elapsed);
+    play();
   }
 
-  resize();
+  let initialized = false;
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

@@ -176,7 +176,7 @@ function startPositionNumbers() {
   update();
   demoObserver.observe(position);
   setInterval(() => {
-    if (document.hidden || !position.classList.contains('is-visible')) return;
+    if (document.hidden || reducedMotion.matches || !position.classList.contains('is-visible')) return;
     index = (index + 1) % snapshots.length;
     update();
   }, 2600);
@@ -204,7 +204,7 @@ function startMarketsNumbers() {
   update();
   demoObserver.observe(panel);
   setInterval(() => {
-    if (document.hidden || !panel.classList.contains('is-visible')) return;
+    if (document.hidden || reducedMotion.matches || !panel.classList.contains('is-visible')) return;
     index = (index + 1) % snapshots.length;
     update();
   }, 2900);
@@ -237,7 +237,7 @@ function startAnimatedValues(panel, values, draw, interval) {
   draw(values[index]);
   demoObserver.observe(panel);
   setInterval(() => {
-    if (document.hidden || !panel.classList.contains('is-visible')) return;
+    if (document.hidden || reducedMotion.matches || !panel.classList.contains('is-visible')) return;
     const from = values[index];
     index = (index + 1) % values.length;
     animateValue(from, values[index], draw, 740);
@@ -427,7 +427,7 @@ function startStrataPair() {
     cancelAnimationFrame(frame);
     cursor.hidden = true;
     if (controls) hover(null);
-    if (!visible || manual || document.hidden || reducedMotion.matches) return;
+    if (!visible || manual || document.querySelector(".viewer[open]") || document.hidden || reducedMotion.matches) return;
     tabButton = sell.getAttribute('aria-pressed') === 'true' ? buy : sell;
     layout();
     start = null;
@@ -461,6 +461,7 @@ function startStrataPair() {
     if (!entry.isIntersecting) manual = false;
     play();
   }, {threshold:[0,.2]}).observe(pair);
+  document.addEventListener('viewerchange',play);
   document.addEventListener('visibilitychange',play);
   reducedMotion.addEventListener('change',play);
 }
@@ -500,71 +501,6 @@ function startWorkEdges() {
   window.addEventListener('resize', alignEdges);
   window.addEventListener('scroll', updateVisibility, { passive: true });
   alignEdges();
-}
-
-function startSmoothScroll() {
-  const scroller = document.scrollingElement;
-  const navigationKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
-  let frameId = 0;
-  let previousTime;
-  let position;
-  let target;
-  let lastScroll;
-  let direction;
-
-  function stop() {
-    cancelAnimationFrame(frameId);
-    frameId = 0;
-  }
-
-  function clampScroll(value) {
-    return Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, value));
-  }
-
-  function animate(now) {
-    if (scroller.scrollTop !== lastScroll) {
-      frameId = 0;
-      return;
-    }
-
-    const change = 1 - Math.exp(-Math.max(0, Math.min(now - previousTime, 50)) / 112);
-    previousTime = now;
-    target = clampScroll(target);
-    position += (target - position) * change;
-    const settled = Math.abs(target - position) < .75;
-    scroller.scrollTop = settled ? target : position;
-    lastScroll = scroller.scrollTop;
-    frameId = settled ? 0 : requestAnimationFrame(animate);
-  }
-
-  window.addEventListener('wheel', event => {
-    const { deltaMode, deltaX, deltaY } = event;
-    if (reducedMotion.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (Math.abs(deltaX) >= Math.abs(deltaY)) return;
-
-    const current = scroller.scrollTop;
-    const step = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : deltaMode === WheelEvent.DOM_DELTA_PAGE ? scroller.clientHeight : 1;
-    const nextDirection = Math.sign(deltaY);
-    if (frameId && current !== lastScroll) stop();
-    if (!frameId) {
-      position = current;
-      target = current;
-      lastScroll = current;
-      previousTime = performance.now();
-    }
-    if (direction !== nextDirection) target = position;
-    target = clampScroll(target + deltaY * step);
-    direction = nextDirection;
-    if (!frameId && target === current) return;
-
-    event.preventDefault();
-    if (!frameId) frameId = requestAnimationFrame(animate);
-  }, { passive: false });
-
-  window.addEventListener('pointerdown', stop, { passive: true });
-  window.addEventListener('keydown', event => { if (navigationKeys.has(event.key)) stop(); });
-  document.addEventListener('visibilitychange', stop);
-  reducedMotion.addEventListener('change', stop);
 }
 
 function setupOrbitCursor() {
@@ -712,7 +648,7 @@ function setupOrbitCursor() {
 setupOrbitCursor();
 startStrataPair();
 startWorkEdges();
-startSmoothScroll();
+
 glyphAtlas.decode().then(() => {
   startPositionNumbers();
   startMarketsNumbers();
@@ -724,31 +660,41 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const project = portfolioProjects[gallery.dataset.gallery];
   if (!project || project.screens.length < 2) continue;
   const image = gallery.querySelector('.screen-image');
-  const sequence = project.screens.map(screen => {
-    const preview = new Image();
-    preview.src = screen.src;
-    return preview;
-  });
   let current = 0;
-  let next = 1;
-
-  async function advance() {
-    if (!document.hidden && gallery.getClientRects().length) {
-      const index = next;
-      next = (next + 1) % sequence.length;
+  let visible = false;
+  let timer;
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (!visible || document.hidden || reducedMotion.matches || document.querySelector('.viewer[open]')) return;
+    timer = setTimeout(async () => {
+      const index = (current + 1) % project.screens.length;
+      const preview = new Image();
+      preview.src = project.screens[index].src;
       try {
-        await sequence[index].decode();
-        if (current !== index && !document.hidden && gallery.getClientRects().length) {
-          image.src = project.screens[index].src;
+        await preview.decode();
+        if (visible && !document.hidden && !reducedMotion.matches && !document.querySelector('.viewer[open]')) {
+          image.src = preview.src;
           image.alt = project.screens[index].alt;
           current = index;
         }
-      } catch {
-        // Keep the current frame if the next image could not load.
-      }
-    }
-    setTimeout(advance, 4000);
+      } catch { /* Leave the last successful image in place. */ }
+      scheduleSlide();
+    }, 4000);
   }
-
-  setTimeout(advance, 4000);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleSlide();
+  }).observe(gallery);
+  document.addEventListener('visibilitychange', scheduleSlide);
+  document.addEventListener('viewerchange', scheduleSlide);
+  reducedMotion.addEventListener('change', scheduleSlide);
 }
+
+const sparklingObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  sparklingObserver.disconnect();
+  const script = document.createElement('script');
+  script.src = './sparkling.js';
+  document.head.append(script);
+}, {rootMargin:'650px'});
+sparklingObserver.observe(document.querySelector('#sparkling'));
